@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Royal Match Product Teardown</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 16mm 16mm; }
+  :root { --ink:#1b1b1f; --ink2:#5b5b66; --line:#e4e2dc; --accent:#1f5fbf; --accent-soft:#eef3fb; --warm:#b4541a; --warm-soft:#fbf1ea; }
+  * { box-sizing: border-box; }
+  body { font-family: "Inter", sans-serif; color: var(--ink); font-size: 10pt; line-height: 1.5; margin: 0; background: #fff; }
+  h1 { font-size: 22pt; line-height: 1.15; margin: 0 0 4px; letter-spacing: -0.02em; }
+  h2 { break-after: avoid; font-size: 13pt; margin: 22px 0 8px; padding-top: 10px; border-top: 1px solid var(--line); letter-spacing: -0.01em; }
+  h3 { font-size: 10.5pt; margin: 12px 0 4px; }
+  p { margin: 0 0 8px; }
+  .kicker { text-transform: uppercase; letter-spacing: 0.12em; font-size: 8pt; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+  .byline { color: var(--ink2); font-size: 9pt; margin-bottom: 14px; }
+  .summary { background: var(--accent-soft); border-radius: 8px; padding: 12px 14px; margin: 10px 0 4px; }
+  .summary p:last-child { margin: 0; }
+  ul { margin: 4px 0 8px; padding-left: 18px; }
+  li { margin-bottom: 3px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; break-inside: avoid; }
+  .card h3 { margin-top: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9pt; break-inside: avoid; }
+  th { text-align: left; font-weight: 600; color: var(--ink2); border-bottom: 1.5px solid var(--ink); padding: 5px 6px; }
+  td { border-bottom: 1px solid var(--line); padding: 5px 6px; vertical-align: top; }
+  .loop { display: flex; align-items: center; gap: 6px; margin: 8px 0 12px; flex-wrap: wrap; }
+  .loop span.step { background: #f6f5f1; border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; font-size: 9pt; font-weight: 500; }
+  .loop span.arrow { color: var(--ink2); }
+  .proposal { background: var(--warm-soft); border-radius: 8px; padding: 12px 14px; break-inside: avoid; }
+  .proposal h3 { color: var(--warm); margin-top: 0; }
+  .tag { display: inline-block; font-size: 7.5pt; font-weight: 600; padding: 1px 6px; border-radius: 4px; background: #fff; border: 1px solid var(--line); color: var(--ink2); margin-right: 4px; }
+  .note { color: var(--ink2); font-size: 8.5pt; }
+  .sources { font-size: 8pt; color: var(--ink2); }
+  .sources li { margin-bottom: 1px; }
+  .keep { break-inside: avoid; }
+  .foot { margin-top: 18px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 8.5pt; color: var(--ink2); }
+</style>
+</head>
+<body>
+
+<div class="kicker">Product teardown · Mobile puzzle</div>
+<h1>Royal Match: why it works, and one feature I would test</h1>
+<div class="byline">Furkan Emircan Öztuna · Long-time Royal Match player · MSc Data Science (FinTech), University of Greenwich</div>
+
+<div class="summary">
+<p><strong>In one paragraph.</strong> Royal Match did not win by inventing a new genre. It took the classic match-3 loop, removed the small frustrations (forced shuffles, stingy power-ups, heavy meta), and wrapped it in a dense calendar of overlapping live events. The weakest moment I see as a player is the <strong>loss of a long Butler's Gift streak on a hard level</strong>: it is exactly where the game earns money, and exactly where frustrated players are most likely to quit. I propose an A/B test of a softer streak reset, designed so that the decision weighs retention against revenue instead of chasing one metric.</p>
+</div>
+
+<h2>1. Context</h2>
+<p>Dream Games was founded in Istanbul in 2019 by former Peak Games employees, and Royal Match launched globally in February 2021. Industry trackers reported that it passed Candy Crush Saga in monthly revenue in July 2023 and later crossed $100M a month (Dream Games is private, so these are third-party estimates). Analysts describe the strategy as <em>success through improvement, not step-change innovation</em>.</p>
+
+<h2>2. Core loop and meta</h2>
+<div class="loop">
+  <span class="step">Play a match-3 level</span><span class="arrow">→</span>
+  <span class="step">Earn stars &amp; coins</span><span class="arrow">→</span>
+  <span class="step">Complete castle area tasks</span><span class="arrow">→</span>
+  <span class="step">Unlock new rooms &amp; story</span><span class="arrow">→</span>
+  <span class="step">Next level</span>
+</div>
+<div class="grid2">
+  <div class="card">
+    <h3>What the core gameplay gets right</h3>
+    <ul>
+      <li><strong>Free instant shuffle</strong> when no moves are left, instead of forcing a paid booster.</li>
+      <li><strong>Generous power-ups</strong> created by matches, so even weak boards feel exciting.</li>
+      <li><strong>Big, readable pieces</strong> themed around the castle (crown, book, shield, leaf).</li>
+      <li><strong>Butler's Gift</strong>: from level 32, consecutive first-try wins grant free starting boosters, up to a three-tier maximum.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>A deliberately light meta</h3>
+    <ul>
+      <li>Castle areas with simple tasks, completed with stars from levels.</li>
+      <li>The meta gives direction and story without slowing down play; the puzzle stays the main product.</li>
+      <li>Short narrative moments with King Robert, Winston the butler and Duke the dog keep the tone light.</li>
+      <li><strong>King's Nightmare</strong> mini-levels mirror the ads players saw before installing.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="keep"><h2>3. Retention engine: overlapping live events</h2>
+<p>At almost any moment several events run in parallel, each giving a different reason to open the game today.</p>
+<table>
+  <tr><th>Type</th><th>Examples</th><th>What it does for the player</th></tr>
+  <tr><td>Competitive</td><td>King's Cup, Sky Race, Weekly Contest</td><td>Short leaderboards against similar players; urgency and status.</td></tr>
+  <tr><td>Social / team</td><td>Teams, Team Battle, Team Treasure</td><td>Belonging and shared goals with teammates; extra coins and boosters from team rewards.</td></tr>
+  <tr><td>Challenge</td><td>Lightning Rush, Book of Treasure, Propeller challenges</td><td>Personal goals layered on normal levels; makes every win count twice.</td></tr>
+  <tr><td>Streak</td><td>Butler's Gift and several win-streak events</td><td>Rewards consecutive first-try wins; raises the stakes of every level.</td></tr>
+  <tr><td>Season pass</td><td>Monthly themed passes (e.g. Winter, Easter, Sweet Pass)</td><td>Progress from everyday play; the premium tier adds perks such as 8 lives instead of 5.</td></tr>
+</table>
+
+</div>
+
+<h2>4. How it makes money</h2>
+<ul>
+  <li><strong>Coins</strong> are the hard currency: extra moves on a failing level, life refills and boosters.</li>
+  <li><strong>Pay-to-continue</strong> is the key moment. Streak features make it stronger, because losing a level also means losing the streak's rewards.</li>
+  <li><strong>Premium season pass</strong>: a recurring monthly purchase tied to normal play.</li>
+  <li><strong>Offers and bundles</strong> around events, plus very aggressive user acquisition to keep the top of the funnel full.</li>
+</ul>
+
+<h2>5. Where players feel friction</h2>
+<p>From my own play and from public App Store reviews, three pain points come up again and again:</p>
+<div class="grid2">
+  <div class="card">
+    <h3>1. One loss wipes the streak</h3>
+    <p>A single failed attempt resets Butler's Gift completely. On a hard level, the player loses the level, the boosters and the streak at once, and the only way to protect it is to pay to continue.</p>
+  </div>
+  <div class="card">
+    <h3>2. The late-game difficulty wall</h3>
+    <p>High-level players describe "super hard" levels that take many lives, which turns fun into waiting for lives to refill.</p>
+  </div>
+  <div class="card">
+    <h3>3. Uneven event calendar</h3>
+    <p>Some players plan their sessions around time-limited boosts such as Lightning Rush and feel the gap on days without them.</p>
+  </div>
+  <div class="card">
+    <h3>Why #1 is the one to test</h3>
+    <p>It sits exactly where retention and revenue collide: the streak loss is a strong purchase trigger <em>and</em> a strong quit trigger. That makes it a high-value, high-risk lever, which is what A/B tests are for.</p>
+  </div>
+</div>
+
+<h2>6. Proposal: "Butler's Safety Net"</h2>
+<div class="proposal">
+  <h3>The idea</h3>
+  <p>When a player with the maximum Butler's Gift streak loses a level, the streak <strong>drops one tier instead of resetting to zero</strong>. The safety net works once per day, so streaks still matter and pay-to-continue still has value.</p>
+  <p><span class="tag">Hypothesis</span>Softening the worst moment of the session reduces rage-quits after hard levels, raising D7 and D30 retention, while the lost continue purchases are recovered through longer player lifetime.</p>
+</div>
+
+<h3>Experiment design</h3>
+<table>
+  <tr><th>Arm</th><th>What players see</th><th>Why it is there</th></tr>
+  <tr><td><strong>A · Control</strong></td><td>Current behaviour: any loss resets the streak.</td><td>Baseline.</td></tr>
+  <tr><td><strong>B · Safety Net for everyone</strong></td><td>Once per day, a loss drops the streak one tier.</td><td>Measures the pure retention effect.</td></tr>
+  <tr><td><strong>C · Safety Net as a pass perk</strong></td><td>Same, but only for premium season pass holders.</td><td>Tests whether the feature can drive pass sales instead of costing revenue.</td></tr>
+</table>
+
+<table>
+  <tr><th>Metric</th><th>Role</th><th>Definition</th></tr>
+  <tr><td>D7 retention after first streak loss</td><td>Primary</td><td>Share of players active 7 days after their first maximum-streak loss.</td></tr>
+  <tr><td>D30 retention, sessions per day</td><td>Secondary</td><td>Longer-term engagement.</td></tr>
+  <tr><td>Revenue per user (ARPU), continue purchase rate</td><td>Guardrail</td><td>Must not drop beyond a pre-agreed threshold.</td></tr>
+  <tr><td>Premium pass conversion</td><td>Secondary (arm C)</td><td>Does the perk sell the pass?</td></tr>
+  <tr><td>Levels per day, hard-level win rate</td><td>Health</td><td>Checks that difficulty pacing is not broken.</td></tr>
+</table>
+
+<h3>Making sure the result can be trusted</h3>
+<ul>
+  <li><strong>Who enters the test:</strong> only players who reach a maximum streak, assigned at that moment, so the test is not diluted by players who never see the feature.</li>
+  <li><strong>Sample size:</strong> as an illustration, detecting a 1 pp change on a 40% retention baseline with two comparisons against control (α = 0.025 each, 80% power) needs about <strong>46,000 players per arm</strong>. Real baselines would come from internal data.</li>
+  <li><strong>Sample ratio mismatch check</strong> on every daily readout, plus a placebo check on players assigned but not yet exposed. My Cookie Cats analysis shows how an uneven split can quietly inflate a result.</li>
+  <li><strong>Run time:</strong> at least two full weekly event cycles, so weekday-only events do not bias the result.</li>
+</ul>
+
+<div class="keep"><h3>How I would decide</h3>
+<table>
+  <tr><th>Outcome</th><th>Decision</th></tr>
+  <tr><td>Retention ↑, revenue flat or ↑</td><td>Ship B to everyone.</td></tr>
+  <tr><td>Retention ↑, revenue ↓ beyond guardrail</td><td>Compare lifetime value; if C keeps most of the retention gain while lifting pass sales, ship C.</td></tr>
+  <tr><td>No retention change</td><td>Keep control; streak loss is not the main churn driver, move on to the difficulty wall.</td></tr>
+</table></div>
+
+<p class="note">All Royal Match details come from playing the game and from the public sources below. I have no access to Dream Games' internal data; numbers in the experiment design are illustrative assumptions.</p>
+
+<div class="foot">
+<strong>Sources</strong>
+<ul class="sources">
+  <li>Naavik, "Royal Match" deep dive and "Royal Match: finding success through iteration"</li>
+  <li>Deconstructor of Fun, "Royal Match – The New King from Turkey?" (2021)</li>
+  <li>Gamigion, "Dream Games: one match-3 game became the biggest ad buyer in mobile gaming"</li>
+  <li>ironSource LevelUp, "Design Deep Dive #02: Royal Match"</li>
+  <li>E. M. Sezer, "Game Analysis of Royal Match" (Medium, 2024)</li>
+  <li>Dream Games website and Royal Match App Store page, including public player reviews</li>
+</ul>
+</div>
+
+</body>
+</html>

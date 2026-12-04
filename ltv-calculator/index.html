@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile Game LTV Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm UA planning tool, numbers first, no props.
+   IDEA: a survey map: the player's "route" (cumulative revenue) climbing toward the cost contour (CPI).
+   PICTURE: the live LTV curve crossing the CPI line, payback day marked like a waypoint.
+   COLOUR and TYPE: Overpass; land #fbfbf2, sea #bfe3ee, contour brown, magenta route; night #0d1c24.
+   LAYOUT: inputs in a legend-like panel on the left, the map (result + chart) on the right; stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--panel:light-dark(#ffffff,#13262f);--sea:light-dark(#bfe3ee,#173847);--ink:light-dark(#13242e,#e8efe9);--ink2:light-dark(#4f6470,#9fb4bd);--line:light-dark(#d9dccf,#24404c);--contour:light-dark(#a8551b,#e08b4e);--route:light-dark(#d6127e,#ff5aa8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Overpass",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.band{padding-bottom:8px}
+header h1{font-size:clamp(30px,4.2vw,46px)}
+header p{color:var(--ink2);max-width:66ch;margin:10px 0 0}
+.app{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;padding-top:16px}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}}
+.legend{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.legend h2{font-size:18px;margin-bottom:6px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.presets button{font:600 14px "Overpass",sans-serif;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.presets button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.small{font-size:13px;color:var(--ink2)}
+.field{display:grid;grid-template-columns:minmax(0,1fr) 96px;align-items:center;gap:10px;margin-top:12px}
+.field label{font-weight:600;font-size:15px}
+.field .hint{display:block;font-weight:400;font-size:13px;color:var(--ink2)}
+.field input,.field select{font:600 16px "Overpass",sans-serif;width:100%;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:right}
+.field input:focus-visible,.field select:focus-visible,.presets button:focus-visible{outline:3px solid var(--route);outline-offset:2px}
+.err{color:var(--contour);font-weight:600;font-size:14px;margin-top:10px;min-height:1em}
+</style>
+<header class="band">
+  <h1>Will this player pay back what we paid to get them?</h1>
+  <p>Enter retention, daily revenue and cost per install. The tool fits a retention curve, projects lifetime value (LTV), and shows return on ad spend (ROAS) and the payback day.</p>
+</header>
+
+<main class="band app">
+  <section class="legend" aria-labelledby="inp">
+    <h2 id="inp">Inputs</h2>
+    <div class="presets" role="group" aria-label="Example inputs">
+      <button type="button" data-p="puzzle" aria-pressed="true">Casual puzzle</button>
+      <button type="button" data-p="shooter" aria-pressed="false">Midcore shooter</button>
+    </div>
+    <p class="small">Presets are made-up example inputs for exploring the tool, not market benchmarks.</p>
+    <form id="f" novalidate>
+      <div class="field"><label for="d1">Day-1 retention<span class="hint">% of installs active on day 1</span></label><input id="d1" type="number" step="0.1" min="0.1" max="99"></div>
+      <div class="field"><label for="d7">Day-7 retention<span class="hint">%</span></label><input id="d7" type="number" step="0.1" min="0.1" max="99"></div>
+      <div class="field"><label for="d30">Day-30 retention<span class="hint">%</span></label><input id="d30" type="number" step="0.1" min="0.1" max="99"></div>
+      <div class="field"><label for="arpdau">ARPDAU<span class="hint">revenue per daily active user, $</span></label><input id="arpdau" type="number" step="0.01" min="0"></div>
+      <div class="field"><label for="cpi">CPI<span class="hint">cost per install, $</span></label><input id="cpi" type="number" step="0.01" min="0"></div>
+      <div class="field"><label for="hz">Horizon<span class="hint">days to project</span></label>
+        <select id="hz"><option>90</option><option selected>180</option><option>365</option></select></div>
+      <div class="err" id="err" role="status"></div>
+    </form>
+  </section>
+
+<style>
+.map{display:grid;gap:18px}
+.result{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:14px;align-items:end}
+@media(max-width:600px){.result{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.big{grid-column:span 1}
+@media(max-width:600px){.big{grid-column:1/-1}}
+.k{font-size:13px;color:var(--ink2)}
+.v{font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.1;white-space:nowrap}
+.big .v{font-size:clamp(40px,6vw,60px);color:var(--route)}
+.chartcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 8px}
+.chartcard h2{font-size:18px}
+.chartcard p{margin:2px 0 6px;font-size:14px;color:var(--ink2)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:6px 9px;border-radius:8px;white-space:nowrap;opacity:0;transform:translate(-50%,-110%)}
+.insight{background:var(--sea);border-radius:14px;padding:14px 16px;font-size:15px}
+.insight strong{font-weight:800}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <section class="map" aria-live="polite">
+    <div class="result">
+      <div class="big"><div class="k" id="ltvk">LTV at day 180</div><div class="v" id="ltv">–</div></div>
+      <div><div class="k">ROAS day 7</div><div class="v" id="r7">–</div></div>
+      <div><div class="k">ROAS day 30</div><div class="v" id="r30">–</div></div>
+      <div><div class="k">Payback day</div><div class="v" id="pb">–</div></div>
+    </div>
+
+    <div class="chartcard">
+      <h2>Cumulative revenue per install vs. cost</h2>
+      <p>The magenta route is LTV over time; the brown contour is CPI. Where they cross, the install has paid for itself.</p>
+      <div class="fig" id="ltvfig"><svg id="ltvsvg" role="img" aria-label="Cumulative LTV curve against CPI"></svg><div class="tip" id="tip1"></div></div>
+    </div>
+
+    <div class="two">
+      <div class="chartcard">
+        <h2>Fitted retention curve</h2>
+        <p>Power curve through your day-1, 7 and 30 points.</p>
+        <div class="fig" id="retfig" style="min-height:240px"><svg id="retsvg" role="img" aria-label="Retention curve"></svg><div class="tip" id="tip2"></div></div>
+      </div>
+      <div class="insight" id="sens"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="band small">Method: retention r(t) = a·t<sup>b</sup> fitted by least squares on log values through days 1, 7 and 30 (day 0 = 100%). Expected active days = 1 + Σ r(t). LTV = ARPDAU × active days. Built by Furkan Emircan Öztuna.</footer>
+
+<script>
+{
+const P={puzzle:{d1:42,d7:16,d30:6,arpdau:0.30,cpi:2.2},shooter:{d1:38,d7:14,d30:6,arpdau:0.38,cpi:3.6}};
+const $=id=>document.getElementById(id);
+const ids=["d1","d7","d30","arpdau","cpi"];
+const money=v=>"$"+(v<10?v.toFixed(2):v.toFixed(1));
+const pct=v=>(v*100).toFixed(0)+"%";
+
+function fit(d1,d7,d30){
+  const xs=[1,7,30].map(Math.log),ys=[d1,d7,d30].map(v=>Math.log(v/100));
+  const mx=xs.reduce((a,b)=>a+b)/3,my=ys.reduce((a,b)=>a+b)/3;
+  let sxy=0,sxx=0;xs.forEach((x,i)=>{sxy+=(x-mx)*(ys[i]-my);sxx+=(x-mx)**2});
+  const b=sxy/sxx,a=Math.exp(my-b*mx);
+  return t=>t===0?1:Math.min(1,a*t**b);
+}
+function model(v,H){
+  const r=fit(v.d1,v.d7,v.d30);const cum=[];let days=0;
+  for(let t=0;t<=H;t++){days+=r(t);cum.push(days*v.arpdau)}
+  const pay=cum.findIndex(x=>x>=v.cpi);
+  return{r,cum,pay};
+}
+function read(){const v={};for(const k of ids)v[k]=parseFloat($(k).value);return v}
+function valid(v){
+  if(ids.some(k=>!isFinite(v[k])))return"Fill in every field.";
+  if(!(v.d1>v.d7&&v.d7>v.d30&&v.d30>0))return"Retention should fall over time: day 1 > day 7 > day 30 > 0.";
+  if(v.d1>=100)return"Day-1 retention must be below 100%.";
+  if(v.cpi<=0||v.arpdau<=0)return"CPI and ARPDAU must be above zero.";
+  return"";
+}
+
+let state=null;
+function update(){
+  const v=read(),H=+$("hz").value,e=valid(v);$("err").textContent=e;
+  if(e)return;
+  const m=model(v,H);state={v,H,m};
+  $("ltvk").textContent=`LTV at day ${H}`;
+  $("ltv").textContent=money(m.cum[H]);
+  $("r7").textContent=pct(m.cum[7]/v.cpi);
+  $("r30").textContent=pct(m.cum[30]/v.cpi);
+  $("pb").textContent=m.pay<0?`not by day ${H}`:`day ${m.pay}`;
+  const up=model({...v,d7:v.d7+1},H).cum[H],gain=up-m.cum[H];
+  const need=m.pay<0?`At this CPI the install does not pay back within ${H} days. CPI would need to fall to <strong>${money(m.cum[H])}</strong> to break even by day ${H}.`:`Each install breaks even on <strong>day ${m.pay}</strong> and returns <strong>${pct(m.cum[H]/v.cpi)}</strong> of its cost by day ${H}.`;
+  $("sens").innerHTML=`<h2 style="font-size:18px;margin-bottom:8px">What moves the number</h2><p style="margin:0 0 8px">${need}</p><p style="margin:0">Raising day-7 retention by just <strong>1 percentage point</strong> adds <strong>${money(gain)}</strong> per install (+${(gain/m.cum[H]*100).toFixed(1)}%) by day ${H}. That is the value of a retention win from an A/B test, in money.</p>`;
+  drawLTV();drawRet();
+  try{localStorage.setItem("ltvcalc",JSON.stringify({...v,H}))}catch(_){}
+}
+
+function axes(W,H,pad,xmax,ymax,fmtY,ticksY){
+  let g="";
+  for(const t of ticksY){const y=pad.t+(H-pad.t-pad.b)*(1-t/ymax);
+    g+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pad.l-8}" y="${y+4}" text-anchor="end" font-size="12" fill="var(--ink2)">${fmtY(t)}</text>`}
+  const step=xmax<=90?15:xmax<=180?30:60;
+  for(let d=0;d<=xmax;d+=step){const x=pad.l+(W-pad.l-pad.r)*d/xmax;
+    if(W<520&&d%(step*2))continue;
+    g+=`<text x="${x}" y="${H-pad.b+18}" text-anchor="middle" font-size="12" fill="var(--ink2)">${d}</text>`}
+  g+=`<text x="${W-pad.r}" y="${H-4}" text-anchor="end" font-size="12" fill="var(--ink2)">days since install</text>`;
+  return g;
+}
+function nice(m){const p=10**Math.floor(Math.log10(m)),n=m/p;return(n<=1?1:n<=2?2:n<=5?5:10)*p}
+
+const s1=$("ltvsvg"),s2=$("retsvg");
+function drawLTV(){
+  if(!state)return;const{v,H:hz,m}=state;const W=s1.clientWidth,H=s1.clientHeight,pad={l:52,r:16,t:16,b:40};
+  const ymax=nice(Math.max(m.cum[hz],v.cpi)*1.15),sx=d=>pad.l+(W-pad.l-pad.r)*d/hz,sy=y=>pad.t+(H-pad.t-pad.b)*(1-y/ymax);
+  const ticks=[0,ymax/4,ymax/2,ymax*3/4,ymax];
+  const path=m.cum.map((c,d)=>(d?"L":"M")+sx(d).toFixed(1)+","+sy(c).toFixed(1)).join("");
+  let g=axes(W,H,pad,hz,ymax,t=>"$"+(+t.toFixed(2)),ticks);
+  g+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${sy(v.cpi)}" y2="${sy(v.cpi)}" stroke="var(--contour)" stroke-width="2" stroke-dasharray="6 5"/>`;
+  g+=`<text x="${W-pad.r}" y="${sy(v.cpi)-8}" text-anchor="end" font-size="13" font-weight="600" fill="var(--contour)">CPI ${money(v.cpi)}</text>`;
+  g+=`<path d="${path}" fill="none" stroke="var(--route)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  if(m.pay>=0){g+=`<circle cx="${sx(m.pay)}" cy="${sy(m.cum[m.pay])}" r="7" fill="var(--route)" stroke="var(--panel)" stroke-width="3"/>`;
+    const lx=Math.min(sx(m.pay)+12,W-pad.r-110);g+=`<text x="${lx}" y="${sy(m.cum[m.pay])+22}" font-size="13" font-weight="800" fill="var(--ink)">Payback · day ${m.pay}</text>`}
+  g+=`<line id="x1" y1="${pad.t}" y2="${H-pad.b}" stroke="var(--ink2)" stroke-width="1" opacity="0"/><circle id="c1" r="5" fill="var(--route)" opacity="0"/>`;
+  g+=`<rect x="${pad.l}" y="${pad.t}" width="${W-pad.l-pad.r}" height="${H-pad.t-pad.b}" fill="transparent" id="hit1"/>`;
+  s1.innerHTML=g;
+  hover($("hit1"),$("x1"),$("c1"),$("tip1"),d=>[sx(d),sy(m.cum[d]),`Day ${d}<br>LTV ${money(m.cum[d])} · ROAS ${pct(m.cum[d]/v.cpi)}`],pad,W,hz);
+}
+function drawRet(){
+  if(!state)return;const{v,m}=state;const hz=Math.min(state.H,90),W=s2.clientWidth,H=s2.clientHeight,pad={l:44,r:12,t:12,b:40};
+  const sx=d=>pad.l+(W-pad.l-pad.r)*d/hz,sy=y=>pad.t+(H-pad.t-pad.b)*(1-y);
+  let g=axes(W,H,pad,hz,1,t=>Math.round(t*100)+"%",[0,0.25,0.5,0.75,1]);
+  let path="";for(let d=0;d<=hz;d++)path+=(d?"L":"M")+sx(d).toFixed(1)+","+sy(m.r(d)).toFixed(1);
+  g+=`<path d="${path}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+  for(const[d,k]of[[1,"d1"],[7,"d7"],[30,"d30"]])if(d<=hz)g+=`<circle cx="${sx(d)}" cy="${sy(v[k]/100)}" r="6" fill="var(--route)" stroke="var(--panel)" stroke-width="2.5"/>`;
+  g+=`<line id="x2" y1="${pad.t}" y2="${H-pad.b}" stroke="var(--ink2)" opacity="0"/><circle id="c2" r="5" fill="var(--ink)" opacity="0"/>`;
+  g+=`<rect x="${pad.l}" y="${pad.t}" width="${W-pad.l-pad.r}" height="${H-pad.t-pad.b}" fill="transparent" id="hit2"/>`;
+  s2.innerHTML=g;
+  hover($("hit2"),$("x2"),$("c2"),$("tip2"),d=>[sx(d),sy(m.r(d)),`Day ${d}<br>${(m.r(d)*100).toFixed(1)}% still playing`],pad,W,hz);
+}
+function hover(hit,line,dot,tip,get,pad,W,hz){
+  const show=e=>{const r=hit.getBoundingClientRect();const d=Math.max(0,Math.min(hz,Math.round((e.clientX-r.left)/r.width*hz)));
+    const[x,y,t]=get(d);line.setAttribute("x1",x);line.setAttribute("x2",x);line.setAttribute("opacity",.5);
+    dot.setAttribute("cx",x);dot.setAttribute("cy",y);dot.setAttribute("opacity",1);
+    tip.innerHTML=t;tip.style.left=Math.min(Math.max(x,70),W-70)+"px";tip.style.top=y+"px";tip.style.opacity=1};
+  const hide=()=>{line.setAttribute("opacity",0);dot.setAttribute("opacity",0);tip.style.opacity=0};
+  hit.addEventListener("pointermove",show);hit.addEventListener("pointerdown",show);hit.addEventListener("pointerleave",hide);
+}
+
+function setPreset(k){const p=P[k];for(const i of ids)$(i).value=p[i];
+  document.querySelectorAll(".presets button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===k));update()}
+document.querySelectorAll(".presets button").forEach(b=>b.addEventListener("click",()=>setPreset(b.dataset.p)));
+$("f").addEventListener("input",()=>{document.querySelectorAll(".presets button").forEach(b=>b.setAttribute("aria-pressed","false"));update()});
+$("f").addEventListener("submit",e=>e.preventDefault());
+
+let saved=null;try{saved=JSON.parse(localStorage.getItem("ltvcalc"))}catch(_){}
+if(saved&&ids.every(k=>isFinite(saved[k]))){for(const k of ids)$(k).value=saved[k];if(saved.H)$("hz").value=saved.H;
+  document.querySelectorAll(".presets button").forEach(b=>b.setAttribute("aria-pressed","false"));update()}else setPreset("puzzle");
+const ro1=new ResizeObserver(drawLTV);ro1.observe(s1);const ro2=new ResizeObserver(drawRet);ro2.observe(s2);
+}
+</script>
+</body>
+</html>
