@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match Villains Player Analysis</title>
+<meta name="description" content="Independent analysis of 6,000 Match Villains player reviews and a 50-level play log, by Furkan Emircan Öztuna.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident analyst's case study, short sentences, numbers first.
+   IDEA: the heist blueprint: the analysis laid out like the plan of a job, findings pinned on white plan sheets.
+   PICTURE: the difficulty curve sheet, the moment the "job" changes at level 35.
+   COLOUR and TYPE: blueprint blue fields, plan-white sheets, coral marker for the key numbers; Barlow Condensed + Barlow.
+   LAYOUT: blueprint band with title and three figures, then sheets in one column; stacks on phones. */
+:root{color-scheme:light dark;--bp:light-dark(#17407a,#0e2647);--bp2:light-dark(#1d4d8f,#143462);--line:light-dark(rgba(255,255,255,.14),rgba(255,255,255,.09));--sheet:light-dark(#ffffff,#f4f6fa);--ink:#16202e;--ink2:#566273;--on:#f2f6fc;--on2:#bcd0ec;--mark:#ff6b5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bp);color:var(--on);font:17px/1.6 "Barlow",system-ui,sans-serif;overflow-x:clip;
+ background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.wrap{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(28px,4vw,48px)}
+.tag{display:inline-block;font:600 14px "Barlow",sans-serif;color:var(--on2);border:1px dashed var(--on2);border-radius:6px;padding:3px 10px;margin-bottom:18px}
+header h1{font-size:clamp(36px,6vw,62px);max-width:16ch}
+header p.lead{font-size:clamp(17px,2vw,20px);color:var(--on2);max-width:62ch;margin:16px 0 0}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px}
+@media(max-width:700px){.figs{grid-template-columns:minmax(0,1fr)}}
+.fig{border:1.5px solid var(--on2);border-radius:12px;padding:16px 18px;background:var(--bp2)}
+.fig b{display:block;font:800 clamp(38px,5vw,52px)/1 "Barlow Condensed",sans-serif;color:var(--mark)}
+.fig span{display:block;margin-top:8px;font-size:15.5px;color:var(--on)}
+.by{margin-top:22px;font-size:15px;color:var(--on2)}
+.by a{color:var(--on)}
+</style>
+<header class="wrap">
+  <div class="tag">Independent case study · not affiliated with Good Job Games</div>
+  <h1>Why Match Villains players leave, and where the game gets tough</h1>
+  <p class="lead">I analysed 6,000 Google Play reviews and played the first 50 levels myself, logging every level. Together they show what players complain about, and what the game is doing at that moment.</p>
+  <div class="figs">
+    <div class="fig"><b>34%</b><span>of 1–2 star reviews say the game is nothing like its ads</span></div>
+    <div class="fig"><b>3.5 → 4.0</b><span>monthly rating after those ad complaints dropped in June 2026</span></div>
+    <div class="fig"><b>Level 35</b><span>first paid offer in my play log, right before the first difficulty wall</span></div>
+  </div>
+  <p class="by">By <strong>Furkan Emircan Öztuna</strong> · MSc Data Science (FinTech), University of Greenwich · <a href="https://github.com/Brutusofficial/game-analytics-portfolio/tree/main/match-villains-analysis">Code &amp; data on GitHub</a></p>
+</header>
+
+<style>
+main{padding-bottom:56px}
+.sheet{background:var(--sheet);color:var(--ink);border-radius:14px;padding:clamp(20px,3.5vw,40px);margin-bottom:22px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.sheet .num{font:800 15px "Barlow Condensed",sans-serif;letter-spacing:.02em;color:var(--mark)}
+.sheet h2{font-size:clamp(28px,3.6vw,40px);margin:4px 0 12px;color:var(--ink)}
+.sheet p,.sheet li{color:#2a3442;max-width:70ch}
+.sheet img{width:100%;height:auto;display:block;margin:14px 0 6px;border-radius:8px}
+.sheet .cap{font-size:14px;color:var(--ink2)}
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin:10px 0 4px}
+th{text-align:left;font-weight:600;color:var(--ink2);border-bottom:2px solid var(--ink);padding:7px 8px}
+td{border-bottom:1px solid #dde3ec;padding:7px 8px;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+ol.recs{padding-left:22px}ol.recs li{margin-bottom:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}}
+</style>
+<main class="wrap">
+
+  <section class="sheet">
+    <div class="num">01 · Reviews</div>
+    <h2>The biggest complaint is the marketing, not the game</h2>
+    <p>A third of all negative reviews say the game is nothing like its ads, and another 10% call it a Candy Crush or Royal Match clone. Reviews that mention the ads average just 1.5 stars. On the positive side, "fun, relaxing, addictive" appears in 37% of 4–5 star reviews, and many players praise the lack of forced ads.</p>
+    <a href="charts/themes.png"><img src="charts/themes.png" alt="Bar chart: share of 1–2 star and 4–5 star reviews mentioning each theme. Ads don't match the game: 34% of negative reviews." loading="lazy"></a>
+    <p class="cap">6,000 most recent English Google Play reviews, Oct 2025 – Dec 2026, tagged by theme.</p>
+  </section>
+
+  <section class="sheet">
+    <div class="num">02 · Over time</div>
+    <h2>When the ad complaints stopped, the rating went up</h2>
+    <p>Until May 2026, 12–17% of all reviews said the game didn't match its ads. In June that fell to 1–2%, and the average monthly rating climbed from about 3.5 to about 4.0. Meanwhile, complaints about having to pay to progress doubled, and they collect the most "helpful" votes of any complaint: 6.2 per review, against 2.2 for the ad complaints. Since October the ad complaints have been creeping back.</p>
+    <a href="charts/rating_trend.png"><img src="charts/rating_trend.png" alt="Two line charts: monthly average rating rising to about 4.0 from June 2026 while the share of misleading-ad complaints drops from about 15% to 1–2%." loading="lazy"></a>
+  </section>
+
+  <section class="sheet">
+    <div class="num">03 · My play log</div>
+    <h2>34 easy wins, then an offer, then a wall</h2>
+    <p>I recorded every level from 1 to 50: moves given, attempts, moves left, boosters, offers and unlocks. The game never let me lose for 34 levels and unlocked something new every 2–3 levels. At level 35 the first paid offer appeared (a 799 TRY coin pack), and from level 36 the game changed.</p>
+    <a href="charts/difficulty_curve.png"><img src="charts/difficulty_curve.png" alt="Chart of levels 1 to 50: first-try wins until level 35, then many retries at levels 36 to 50, with the first paid offer at level 35." loading="lazy"></a>
+    <div class="scroll"><table>
+      <thead><tr><th></th><th class="n">Levels 1–34</th><th class="n">Levels 35–50</th></tr></thead>
+      <tbody>
+        <tr><td>Won on the first try</td><td class="n">34 of 34</td><td class="n">7 of 16</td></tr>
+        <tr><td>Failed attempts</td><td class="n">0</td><td class="n">24</td></tr>
+        <tr><td>Average starting moves</td><td class="n">29.9</td><td class="n">22.5</td></tr>
+        <tr><td>Moves left when won</td><td class="n">38%</td><td class="n">19%</td></tr>
+        <tr><td>Levels where I used a booster</td><td class="n">0%</td><td class="n">88%</td></tr>
+        <tr><td>New items, boosters or features</td><td class="n">13</td><td class="n">2</td></tr>
+      </tbody>
+    </table></div>
+    <p class="cap">One player, one device; a few starting-move counts were not recorded.</p>
+  </section>
+
+  <section class="sheet">
+    <div class="num">04 · Putting it together</div>
+    <h2>What players say matches what the game does</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Players say</th><th>My play log shows</th></tr></thead>
+      <tbody>
+        <tr><td>"Nothing like the ads" (mostly players under level 100)</td><td>The heist theme appears as short story and reward moments; the gameplay is standard match-3</td></tr>
+        <tr><td>"You have to pay to progress" (mostly levels 100–999)</td><td>The squeeze starts at level 35: first offer, then fewer moves and the first failures</td></tr>
+        <tr><td>"Too hard" (veterans)</td><td>Difficulty already comes in hard clusters by levels 38–45, with easy relief levels in between</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="sheet">
+    <div class="num">05 · Recommendations</div>
+    <h2>What I would test next</h2>
+    <ol class="recs">
+      <li><strong>Treat ad–game mismatch as a retention problem.</strong> Test creatives that show the real core loop next to the heist fantasy, and compare day-1 retention and rating by creative.</li>
+      <li><strong>Make the heist playable early.</strong> A short playable heist moment in the first 10–15 levels would deliver what new players installed for. A/B test it on day-1 and day-7 retention.</li>
+      <li><strong>Watch the return of the ad complaints.</strong> Their share has risen every month since September; check which campaigns started then.</li>
+      <li><strong>Protect the mid-game.</strong> The pay-to-progress complaints come from engaged players and the community agrees with them. Review difficulty and economy where they cluster.</li>
+      <li><strong>Keep "no forced ads" as a selling point.</strong> It is one of the most praised features.</li>
+    </ol>
+  </section>
+
+  <section class="sheet">
+    <div class="num">Method</div>
+    <div class="two">
+      <div>
+        <h3 style="font-size:24px;margin-bottom:6px">How I did it</h3>
+        <p>Reviews: collected with Python (google-play-scraper), tagged with phrase patterns that I checked by reading random samples, sentiment cross-checked with VADER (ρ = 0.59 with star ratings). Play log: filled in by hand after every level, then analysed in Python.</p>
+      </div>
+      <div>
+        <h3 style="font-size:24px;margin-bottom:6px">Limits</h3>
+        <p>Reviewers are not a random sample of players, trends show correlation rather than cause, and the play log is one player's first 50 levels. All game details come from public reviews and my own play; I have no access to internal data.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<style>
+footer.wrap{padding-bottom:56px}
+footer .card{border:1.5px dashed var(--on2);border-radius:14px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+footer h2{font-size:28px}
+footer a{color:var(--on);font-weight:600}
+footer .links{display:flex;flex-wrap:wrap;gap:10px 20px;font-size:16px}
+</style>
+<footer class="wrap">
+  <div class="card">
+    <div><h2>Furkan Emircan Öztuna</h2><div style="color:var(--on2)">Looking for product and game analytics roles in Istanbul</div></div>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/emircanoztuna/">LinkedIn</a>
+      <a href="https://brutusofficial.github.io/game-analytics-portfolio/">Full portfolio</a>
+      <a href="https://github.com/Brutusofficial/game-analytics-portfolio/tree/main/match-villains-analysis">GitHub</a>
+      <span>emircanoztuna@gmail.com</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
