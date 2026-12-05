@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match Villains Player Analysis</title>
+<meta name="description" content="Independent analysis of 6,000 Match Villains player reviews and a 50-level play log, by Furkan Emircan Öztuna.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* VOICE: a product-launch page for an analysis: one idea per screen, huge numbers, very little text.
+   IDEA: an Apple keynote reveal; each finding slides up out of the dark as you scroll.
+   PICTURE: the giant figures (34%, 3.5 → 4.0, Level 35) and the charts on near-black glass.
+   COLOUR and TYPE: purple-black night, soft lavender white; a Vice City sunset gradient (orange, hot pink, violet) for key numbers; Geist, tight tracking.
+   LAYOUT: centred column, full-height statement sections, wide chart cards; sticky blurred nav. */
+:root{color-scheme:dark;--bg:#07040d;--card:#120b1f;--ink:#f7f3ff;--ink2:#a89bbf;--line:#2a1d40;--a0:#ff8a3d;--a1:#ff3ea5;--a2:#a855f7;--blue:#c084fc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Geist",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(60% 40% at 50% 0%,rgba(168,85,247,.22),transparent 70%),radial-gradient(40% 30% at 90% 35%,rgba(255,62,165,.12),transparent 70%),radial-gradient(40% 30% at 5% 70%,rgba(168,85,247,.12),transparent 70%);background-attachment:fixed;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.grad{background:linear-gradient(95deg,var(--a0) 0%,var(--a1) 45%,var(--a2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.js .reveal{opacity:0;transform:translateY(48px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.12s}.js .reveal.d2{transition-delay:.24s}.js .reveal.d3{transition-delay:.36s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:rgba(7,4,13,.7);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav .in{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px);height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav b{font-weight:600;font-size:15px;white-space:nowrap}
+nav .links{display:flex;gap:20px;font-size:13px;overflow-x:auto}
+nav .links a{color:var(--ink2);white-space:nowrap;min-height:44px;display:flex;align-items:center}
+nav .links a:hover{color:var(--ink);text-decoration:none}
+@media(max-width:520px){nav .links a.hide,nav .cs{display:none}}
+</style>
+<nav><div class="in"><b>Match Villains<span class="cs"> · Case study</span></b><div class="links"><a class="hide" href="#reviews">Reviews</a><a class="hide" href="#playlog">Play log</a><a href="#recs">Recommendations</a><a href="https://github.com/Brutusofficial/game-analytics-portfolio/tree/main/match-villains-analysis">GitHub</a></div></div></nav>
+
+<style>
+.hero{min-height:calc(100svh - 52px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:64px max(5vw,16px)}
+.eyebrow{font-size:14px;font-weight:600;color:var(--ink2);letter-spacing:.01em;margin-bottom:22px}
+.hero h1{font-size:clamp(44px,8.4vw,104px);max-width:12ch}
+.hero p{font-size:clamp(18px,2.2vw,24px);color:var(--ink2);max-width:36ch;margin:26px auto 0;line-height:1.4}
+.cue{margin-top:56px;font-size:13px;color:var(--ink2);display:flex;flex-direction:column;align-items:center;gap:8px}
+.cue i{width:1px;height:42px;background:linear-gradient(var(--ink2),transparent);animation:drop 2s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+</style>
+<header class="hero" id="hero">
+  <div class="eyebrow reveal">Independent case study · Not affiliated with Good Job Games</div>
+  <h1 class="reveal d1">Why players leave. <span class="grad">And where the game gets tough.</span></h1>
+  <p class="reveal d2">6,000 Google Play reviews. 50 levels played and logged by hand. One clear story.</p>
+  <div class="cue reveal d3">Scroll<i></i></div>
+</header>
+
+<style>
+.stat{min-height:86svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:72px max(5vw,16px)}
+.stat .big{font-size:clamp(84px,18vw,210px);font-weight:800;letter-spacing:-.05em;line-height:.95;white-space:nowrap}
+.stat .big.mid{font-size:clamp(64px,13vw,160px)}
+.stat p{font-size:clamp(20px,2.6vw,30px);font-weight:600;letter-spacing:-.02em;max-width:24ch;margin:22px auto 0;line-height:1.25}
+.stat small{display:block;margin-top:16px;font-size:15px;color:var(--ink2);max-width:46ch}
+</style>
+<section class="stat">
+  <div class="big grad reveal"><span data-count="34">34</span>%</div>
+  <p class="reveal d1">of 1–2 star reviews say the game is nothing like its ads.</p>
+  <small class="reveal d2">Another 10% call it a Candy Crush or Royal Match clone. Reviews that mention the ads average 1.5 stars.</small>
+</section>
+<section class="stat">
+  <div class="big mid grad reveal">3.5 → 4.0</div>
+  <p class="reveal d1">The monthly rating, once those ad complaints dropped in June 2026.</p>
+  <small class="reveal d2">They fell from about 15% of all reviews to 1–2%, and have been creeping back since October.</small>
+</section>
+<section class="stat">
+  <div class="big mid grad reveal">Level 35</div>
+  <p class="reveal d1">The first paid offer in my play log. One level before my first loss.</p>
+  <small class="reveal d2">For 34 levels the game never let me fail. Then came a 799 TRY coin pack, and a wall.</small>
+</section>
+
+<style>
+.sec{max-width:1080px;margin:0 auto;padding:clamp(72px,10vw,140px) max(5vw,16px) 0}
+.sec .kick{font-size:15px;font-weight:600;color:var(--a1);margin-bottom:10px}
+.sec h2{font-size:clamp(34px,5.4vw,64px);max-width:18ch}
+.sec .lede{font-size:clamp(18px,2vw,22px);color:var(--ink2);max-width:58ch;margin:20px 0 0;line-height:1.5}
+.card{background:linear-gradient(180deg,rgba(168,85,247,.08),rgba(18,11,31,1) 40%);border:1px solid var(--line);border-radius:28px;padding:clamp(16px,3vw,36px);margin-top:40px}
+.card img{width:100%;height:auto;display:block}
+.cap{font-size:14px;color:var(--ink2);margin-top:12px}
+</style>
+<section class="sec" id="reviews">
+  <div class="kick reveal">01 · Reviews</div>
+  <h2 class="reveal d1">The biggest complaint isn’t the game. It’s the marketing.</h2>
+  <p class="lede reveal d2">I collected the 6,000 newest English reviews and tagged each one by theme. Misleading ads lead every other complaint by far. On the bright side, “fun, relaxing, addictive” shows up in 37% of 4–5 star reviews, and players love that there are no forced ads.</p>
+  <div class="card reveal"><a href="charts/themes.png"><img src="charts/dark/themes.png" alt="Bar chart: share of 1–2 star and 4–5 star reviews mentioning each theme; ads don't match the game leads with 34% of negative reviews." loading="lazy"></a>
+  <div class="cap">Google Play, October 2025 – December 2026.</div></div>
+</section>
+
+<section class="sec">
+  <div class="kick reveal">02 · Over time</div>
+  <h2 class="reveal d1">Fix the ads, and the rating follows.</h2>
+  <p class="lede reveal d2">When misleading-ad complaints almost disappeared in June 2026, the average rating jumped to about 4.0. At the same time, “pay to progress” complaints doubled, and they get the most “helpful” votes of any complaint: 6.2 per review, against 2.2 for the ads.</p>
+  <div class="card reveal"><a href="charts/rating_trend.png"><img src="charts/dark/rating_trend.png" alt="Monthly average rating rises to about 4.0 from June 2026 while misleading-ad complaints fall from about 15% to 1–2%." loading="lazy"></a></div>
+</section>
+
+<style>
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+@media(max-width:760px){.cmp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.tile .k{font-size:14px;color:var(--ink2)}
+.tile .v{display:flex;align-items:baseline;gap:12px;margin-top:10px;flex-wrap:wrap}
+.tile .v span{font-size:clamp(28px,3.4vw,38px);font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+.tile .v span.after{color:var(--a1)}
+.tile .v em{font-style:normal;color:var(--ink2);font-size:15px}
+.legend{display:flex;gap:18px;font-size:14px;color:var(--ink2);margin-top:20px;flex-wrap:wrap}
+.legend b{color:var(--ink);font-weight:600}.legend b.a{color:var(--a1)}
+</style>
+<section class="sec" id="playlog">
+  <div class="kick reveal">03 · My play log</div>
+  <h2 class="reveal d1">34 easy wins. Then an offer. Then a wall.</h2>
+  <p class="lede reveal d2">I logged every level from 1 to 50: moves given, attempts, moves left, boosters, offers and unlocks. The first 34 levels teach and reward, with something new every 2–3 levels. From level 35, the game asks for money and gets harder in clusters, with easy relief levels in between.</p>
+  <div class="card reveal"><a href="charts/difficulty_curve.png"><img src="charts/dark/difficulty_curve.png" alt="Levels 1 to 50: first-try wins until level 35, then many retries, with the first paid offer at level 35." loading="lazy"></a>
+  <div class="cap">One player, one device. A few starting-move counts were not recorded.</div></div>
+  <div class="legend reveal"><span><b>Levels 1–34</b></span><span>→</span><span><b class="a">Levels 35–50</b></span></div>
+  <div class="cmp">
+    <div class="tile reveal"><div class="k">Won on the first try</div><div class="v"><span>34/34</span><em>→</em><span class="after">7/16</span></div></div>
+    <div class="tile reveal d1"><div class="k">Failed attempts</div><div class="v"><span>0</span><em>→</em><span class="after">24</span></div></div>
+    <div class="tile reveal d2"><div class="k">Average starting moves</div><div class="v"><span>29.9</span><em>→</em><span class="after">22.5</span></div></div>
+    <div class="tile reveal"><div class="k">Moves left when won</div><div class="v"><span>38%</span><em>→</em><span class="after">19%</span></div></div>
+    <div class="tile reveal d1"><div class="k">Levels with a booster</div><div class="v"><span>0%</span><em>→</em><span class="after">88%</span></div></div>
+    <div class="tile reveal d2"><div class="k">New items and features</div><div class="v"><span>13</span><em>→</em><span class="after">2</span></div></div>
+  </div>
+</section>
+
+<style>
+.pairs{margin-top:40px;display:grid;gap:14px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+@media(max-width:700px){.pair{grid-template-columns:minmax(0,1fr)}}
+.pair>div{padding:22px 24px}
+.pair .say{font-size:clamp(20px,2.4vw,26px);font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.pair .say small{display:block;font-size:14px;font-weight:500;color:var(--ink2);letter-spacing:0;margin-top:8px}
+.pair .does{border-left:1px solid var(--line);color:var(--ink2)}
+@media(max-width:700px){.pair .does{border-left:0;border-top:1px solid var(--line)}}
+.pair .does b{display:block;color:var(--ink);font-size:13px;font-weight:600;margin-bottom:6px}
+</style>
+<section class="sec">
+  <div class="kick reveal">04 · Putting it together</div>
+  <h2 class="reveal d1">What players say is what the game does.</h2>
+  <div class="pairs">
+    <div class="pair reveal"><div class="say">“Nothing like the ads.”<small>Mostly players under level 100</small></div><div class="does"><b>My play log</b>The heist theme shows up as short story and reward moments. The gameplay itself is classic match-3.</div></div>
+    <div class="pair reveal"><div class="say">“You have to pay to progress.”<small>Mostly levels 100–999, the most upvoted complaint</small></div><div class="does"><b>My play log</b>The squeeze starts at level 35: first offer, then fewer moves and the first failures.</div></div>
+    <div class="pair reveal"><div class="say">“Too hard.”<small>Veterans past level 1,000</small></div><div class="does"><b>My play log</b>Difficulty already comes in hard clusters by levels 38–45, with easy relief levels in between.</div></div>
+  </div>
+</section>
+
+<style>
+.recs{list-style:none;padding:0;margin:40px 0 0;counter-reset:r;display:grid;gap:2px}
+.recs li{counter-increment:r;display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;padding:26px 0;border-top:1px solid var(--line)}
+.recs li::before{content:counter(r,decimal-leading-zero);font-size:28px;font-weight:700;letter-spacing:-.03em;color:var(--a1)}
+.recs h3{font-size:clamp(22px,2.6vw,28px)}
+.recs p{margin:8px 0 0;color:var(--ink2);max-width:62ch}
+</style>
+<section class="sec" id="recs">
+  <div class="kick reveal">05 · Recommendations</div>
+  <h2 class="reveal d1">What I would test next.</h2>
+  <ol class="recs">
+    <li class="reveal"><div><h3>Treat ad mismatch as a retention problem.</h3><p>Test creatives that show the real core loop next to the heist fantasy, and compare day-1 retention and rating by creative.</p></div></li>
+    <li class="reveal"><div><h3>Make the heist playable early.</h3><p>A short, playable heist moment in the first 10–15 levels would deliver what new players installed for. A/B test it on day-1 and day-7 retention.</p></div></li>
+    <li class="reveal"><div><h3>Watch the ad complaints come back.</h3><p>Their share has risen every month since September. Check which campaigns started then.</p></div></li>
+    <li class="reveal"><div><h3>Protect the mid-game.</h3><p>Pay-to-progress complaints come from engaged players, and the community agrees with them. Review difficulty and economy where they cluster.</p></div></li>
+    <li class="reveal"><div><h3>Keep “no forced ads” front and centre.</h3><p>It is one of the most praised things about the game.</p></div></li>
+  </ol>
+</section>
+
+<style>
+.method{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px;font-size:15px;color:var(--ink2)}
+@media(max-width:700px){.method{grid-template-columns:minmax(0,1fr)}}
+.method h3{font-size:17px;color:var(--ink);letter-spacing:-.01em;margin-bottom:6px}
+footer{max-width:1080px;margin:0 auto;padding:clamp(72px,10vw,120px) max(5vw,16px) 64px;text-align:center}
+footer h2{font-size:clamp(30px,4.4vw,48px)}
+footer p{color:var(--ink2);margin:12px 0 26px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:linear-gradient(95deg,var(--a0),var(--a1) 50%,var(--a2));color:#fff;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--a2)}
+.btn:hover{text-decoration:none;opacity:.9}
+.mail{margin-top:22px;font-size:15px;color:var(--ink2)}
+</style>
+<section class="sec">
+  <div class="kick reveal">Method</div>
+  <div class="method reveal">
+    <div><h3>How I did it</h3>Reviews were collected with Python (google-play-scraper) and tagged with phrase patterns that I checked by reading random samples; VADER sentiment agrees with star ratings (ρ = 0.59). The play log was filled in by hand after every level and analysed in Python.</div>
+    <div><h3>Limits</h3>Reviewers are not a random sample of players, trends show correlation rather than cause, and the play log is one player’s first 50 levels. Everything here comes from public reviews and my own play; I have no access to internal data.</div>
+  </div>
+</section>
+
+<footer>
+  <h2 class="reveal">Furkan Emircan Öztuna</h2>
+  <p class="reveal d1">MSc Data Science (FinTech), University of Greenwich · Looking for product and game analytics roles in Istanbul</p>
+  <div class="btns reveal d2">
+    <a class="btn" href="https://www.linkedin.com/in/emircanoztuna/">LinkedIn</a>
+    <a class="btn ghost" href="https://brutusofficial.github.io/game-analytics-portfolio/">Full portfolio</a>
+    <a class="btn ghost" href="https://github.com/Brutusofficial/game-analytics-portfolio/tree/main/match-villains-analysis">Code on GitHub</a>
+  </div>
+  <div class="mail reveal d3">emircanoztuna@gmail.com</div>
+</footer>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const els = document.querySelectorAll('.reveal');
+if (reduce || !('IntersectionObserver' in window)) {
+  els.forEach(e => e.classList.add('in'));
+} else {
+  const io = new IntersectionObserver(entries => {
+    for (const en of entries) if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  }, {threshold: 0.1});
+  els.forEach(e => io.observe(e));
+  const c = document.querySelector('[data-count]');
+  if (c) {
+    const target = +c.dataset.count; c.textContent = '0';
+    const co = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) return; co.disconnect();
+      const t0 = performance.now();
+      const step = t => { const p = Math.min(1, (t - t0) / 1200); c.textContent = Math.round(target * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }, {threshold: 0.5});
+    co.observe(c);
+  }
+  const hero = document.getElementById('hero');
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 40) els.forEach(e => e.classList.add('in'));
+      const p = Math.min(1, scrollY / (innerHeight * 0.8));
+      hero.style.opacity = String(1 - p * 0.85);
+      hero.style.transform = `scale(${1 - p * 0.06})`;
+      ticking = false;
+    });
+  }, {passive: true});
+}
+}
+</script>
+</body>
+</html>

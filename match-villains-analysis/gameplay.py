@@ -14,14 +14,18 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).parent
-DARK = os.environ.get("CHART_THEME") == "dark"
-CHARTS = ROOT / "charts" / ("dark" if DARK else "")
-INK, INK2, GRID = ("#f7f3ff", "#a89bbf", "#2a1d40") if DARK else ("#191919", "#666666", "#e6e6e6")
+THEME = os.environ.get("CHART_THEME", "")
+DARK = THEME in ("dark", "game")
+GAME = THEME == "game"
+CHARTS = ROOT / "charts" / THEME
+INK, INK2, GRID = ("#fff8e7", "#b9b0e0", "#3a2a7a") if GAME else ("#f7f3ff", "#a89bbf", "#2a1d40") if DARK else ("#191919", "#666666", "#e6e6e6")
 CHARTS.mkdir(parents=True, exist_ok=True)
-SHADE = "#2a1033" if DARK else "#fbe9e7"
+SHADE = "#2b1a63" if GAME else "#2a1033" if DARK else "#fbe9e7"
 BLUE, RED, GREEN, ORANGE, PURPLE = "#257de0", "#e34948", "#1baa6a", "#f47230", "#7b5be0"
 if DARK:
     BLUE, RED, GREEN, ORANGE, PURPLE = "#a855f7", "#ff3ea5", "#2dd4bf", "#ff8a3d", "#f7f3ff"
+if GAME:
+    BLUE, RED, GREEN, ORANGE, PURPLE = "#8b5cf6", "#ffb020", "#5eead4", "#ff7a1a", "#ffffff"
 plt.rcParams.update({
     "font.family": "Geist" if DARK else "Inter", "font.size": 11, "axes.edgecolor": GRID,
     "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2,

@@ -19,14 +19,18 @@ from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 warnings.filterwarnings("ignore", message="This pattern is interpreted as a regular expression")
 
 ROOT = Path(__file__).parent
-DARK = os.environ.get("CHART_THEME") == "dark"
-CHARTS = ROOT / "charts" / ("dark" if DARK else "")
+THEME = os.environ.get("CHART_THEME", "")
+DARK = THEME in ("dark", "game")
+GAME = THEME == "game"
+CHARTS = ROOT / "charts" / THEME
 CHARTS.mkdir(exist_ok=True)
 
 NEG, POS, NEU = "#e34948", "#257de0", "#9aa0a6"
 if DARK:
     NEG, POS, NEU = "#ff3ea5", "#a855f7", "#8b8199"
-INK, INK2, GRID = ("#f7f3ff", "#a89bbf", "#2a1d40") if DARK else ("#191919", "#666666", "#e6e6e6")
+if GAME:
+    NEG, POS, NEU = "#ffb020", "#8b5cf6", "#7d74a8"
+INK, INK2, GRID = ("#fff8e7", "#b9b0e0", "#3a2a7a") if GAME else ("#f7f3ff", "#a89bbf", "#2a1d40") if DARK else ("#191919", "#666666", "#e6e6e6")
 plt.rcParams.update({
     "font.family": "Geist" if DARK else "Inter", "font.size": 11, "axes.edgecolor": GRID,
     "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2,
@@ -122,7 +126,7 @@ def chart_trend(df: pd.DataFrame) -> None:
     ax1.set_ylim(2.8, 4.5)
     ax1.set_ylabel("Average rating")
     ax1.set_title("When the misleading-ad complaints stopped, the rating went up")
-    ax2.plot(m.index, m.ads, color="#ff8a3d" if DARK else "#f47230", linewidth=2, marker="o", markersize=5, label="Ads don't match the game")
+    ax2.plot(m.index, m.ads, color=("#ff7a1a" if GAME else "#ff8a3d") if DARK else "#f47230", linewidth=2, marker="o", markersize=5, label="Ads don't match the game")
     ax2.plot(m.index, m.pay, color=NEG, linewidth=2, marker="o", markersize=5, label="Pay to progress / prices")
     ax2.set_ylabel("Share of all reviews (%)")
     ax2.legend(loc="upper right")
@@ -133,7 +137,7 @@ def chart_trend(df: pd.DataFrame) -> None:
 
 def chart_stage(st: pd.DataFrame) -> None:
     cols = ["Ads don't match the game", "Too difficult", "Pay to progress / prices", "Bugs, crashes, loading"]
-    colors = ["#ff8a3d", "#a855f7", "#ff3ea5", "#8b8199"] if DARK else ["#f47230", "#7b5be0", "#e34948", "#9aa0a6"]
+    colors = ["#ff7a1a", "#8b5cf6", "#ffb020", "#7d74a8"] if GAME else ["#ff8a3d", "#a855f7", "#ff3ea5", "#8b8199"] if DARK else ["#f47230", "#7b5be0", "#e34948", "#9aa0a6"]
     fig, ax = plt.subplots(figsize=(8.5, 3.8))
     x = np.arange(len(st))
     w = 0.2
