@@ -1,0 +1,51 @@
+{
+  "levels_1_to_34": {
+    "levels": 34,
+    "first_try_wins": 34,
+    "failed_attempts": 0,
+    "avg_starting_moves": 29.9,
+    "avg_moves_left_pct": 38.1,
+    "booster_used_pct": 0.0,
+    "new_items_or_features": 13,
+    "heist_story_moments": 5
+  },
+  "levels_35_to_50": {
+    "levels": 16,
+    "first_try_wins": 7,
+    "failed_attempts": 24,
+    "avg_starting_moves": 22.5,
+    "avg_moves_left_pct": 19.2,
+    "booster_used_pct": 87.5,
+    "new_items_or_features": 2,
+    "heist_story_moments": 3
+  },
+  "first_failed_level": 36,
+  "first_paid_offer_level": 35,
+  "hardest_levels": [
+    {
+      "level": 45,
+      "attempts": 6.0,
+      "difficulty": "Zor"
+    },
+    {
+      "level": 44,
+      "attempts": 5.0,
+      "difficulty": "Zor"
+    },
+    {
+      "level": 38,
+      "attempts": 4.0,
+      "difficulty": "Normal"
+    },
+    {
+      "level": 39,
+      "attempts": 4.0,
+      "difficulty": "Zor"
+    },
+    {
+      "level": 40,
+      "attempts": 4.0,
+      "difficulty": "Zor"
+    }
+  ]
+}

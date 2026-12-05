@@ -1,0 +1,266 @@
+{
+  "reviews": 6000,
+  "period": [
+    "2025-10-25",
+    "2026-12-04"
+  ],
+  "avg_rating": 3.553166666666667,
+  "rating_shares": {
+    "1": 0.263,
+    "2": 0.058833333333333335,
+    "3": 0.06833333333333333,
+    "4": 0.08166666666666667,
+    "5": 0.5281666666666667
+  },
+  "vader_rating_spearman": 0.5869222293455877,
+  "themes": [
+    {
+      "theme": "Ads don't match the game",
+      "reviews": 762,
+      "share_of_negative": 0.33972035214914553,
+      "share_of_positive": 0.011205247335337523,
+      "avg_rating_when_mentioned": 1.4908136482939633,
+      "helpful_votes": 1666
+    },
+    {
+      "theme": "Pay to progress / prices",
+      "reviews": 387,
+      "share_of_negative": 0.12532366649404453,
+      "share_of_positive": 0.02432358567914731,
+      "avg_rating_when_mentioned": 2.302325581395349,
+      "helpful_votes": 2383
+    },
+    {
+      "theme": "Clone of Candy Crush / Royal Match",
+      "reviews": 256,
+      "share_of_negative": 0.1020196789228379,
+      "share_of_positive": 0.010931948619841488,
+      "avg_rating_when_mentioned": 1.828125,
+      "helpful_votes": 662
+    },
+    {
+      "theme": "Fun, relaxing, addictive",
+      "reviews": 1630,
+      "share_of_negative": 0.09735888140859658,
+      "share_of_positive": 0.3697731620661383,
+      "avg_rating_when_mentioned": 4.3920245398773,
+      "helpful_votes": 3354
+    },
+    {
+      "theme": "Bugs, crashes, loading",
+      "reviews": 245,
+      "share_of_negative": 0.07819782496116003,
+      "share_of_positive": 0.01557802678327412,
+      "avg_rating_when_mentioned": 2.2857142857142856,
+      "helpful_votes": 823
+    },
+    {
+      "theme": "Too difficult",
+      "reviews": 174,
+      "share_of_negative": 0.04867944070429829,
+      "share_of_positive": 0.015304728067778082,
+      "avg_rating_when_mentioned": 2.660919540229885,
+      "helpful_votes": 686
+    },
+    {
+      "theme": "Events, teams, mini games",
+      "reviews": 118,
+      "share_of_negative": 0.026929052304505437,
+      "share_of_positive": 0.01147854605083356,
+      "avg_rating_when_mentioned": 3.0,
+      "helpful_votes": 463
+    },
+    {
+      "theme": "Lives & waiting",
+      "reviews": 81,
+      "share_of_negative": 0.021232522009321596,
+      "share_of_positive": 0.008198961464881116,
+      "avg_rating_when_mentioned": 2.8518518518518516,
+      "helpful_votes": 681
+    },
+    {
+      "theme": "No in-game ads (praise)",
+      "reviews": 291,
+      "share_of_negative": 0.018125323666494046,
+      "share_of_positive": 0.06367860071057665,
+      "avg_rating_when_mentioned": 4.364261168384879,
+      "helpful_votes": 1490
+    }
+  ],
+  "by_stage": [
+    {
+      "stage": "Early (<100)",
+      "Ads don't match the game": 0.5333333333333333,
+      "Clone of Candy Crush / Royal Match": 0.13333333333333333,
+      "Too difficult": 0.15555555555555556,
+      "Pay to progress / prices": 0.17777777777777778,
+      "Bugs, crashes, loading": 0.0,
+      "Lives & waiting": 0.044444444444444446,
+      "negative_reviews": 45,
+      "avg_rating_all": 2.4166666666666665
+    },
+    {
+      "stage": "Mid (100\u2013999)",
+      "Ads don't match the game": 0.12903225806451613,
+      "Clone of Candy Crush / Royal Match": 0.06451612903225806,
+      "Too difficult": 0.1935483870967742,
+      "Pay to progress / prices": 0.4838709677419355,
+      "Bugs, crashes, loading": 0.03225806451612903,
+      "Lives & waiting": 0.06451612903225806,
+      "negative_reviews": 31,
+      "avg_rating_all": 2.204081632653061
+    },
+    {
+      "stage": "Veteran (1000+)",
+      "Ads don't match the game": 0.2222222222222222,
+      "Clone of Candy Crush / Royal Match": 0.0,
+      "Too difficult": 0.4444444444444444,
+      "Pay to progress / prices": 0.4444444444444444,
+      "Bugs, crashes, loading": 0.2222222222222222,
+      "Lives & waiting": 0.0,
+      "negative_reviews": 9,
+      "avg_rating_all": 3.5128205128205128
+    }
+  ],
+  "lowest_rated_versions": [
+    {
+      "app_version": 6969.0,
+      "n": 158,
+      "avg": 3.240506329113924
+    },
+    {
+      "app_version": 6351.0,
+      "n": 444,
+      "avg": 3.5067567567567566
+    },
+    {
+      "app_version": 6718.0,
+      "n": 162,
+      "avg": 3.5555555555555554
+    }
+  ],
+  "highest_rated_versions": [
+    {
+      "app_version": 6834.0,
+      "n": 242,
+      "avg": 3.925619834710744
+    },
+    {
+      "app_version": 7050.0,
+      "n": 143,
+      "avg": 3.958041958041958
+    },
+    {
+      "app_version": 7078.0,
+      "n": 102,
+      "avg": 4.0588235294117645
+    }
+  ],
+  "monthly": [
+    {
+      "month": "2025-10-01",
+      "reviews": 229,
+      "avg_rating": 3.475982532751092,
+      "ads_mismatch": 0.17467248908296942,
+      "pay_to_progress": 0.043668122270742356
+    },
+    {
+      "month": "2025-11-01",
+      "reviews": 891,
+      "avg_rating": 3.3916947250280582,
+      "ads_mismatch": 0.15151515151515152,
+      "pay_to_progress": 0.038159371492704826
+    },
+    {
+      "month": "2025-12-01",
+      "reviews": 998,
+      "avg_rating": 3.4519038076152304,
+      "ads_mismatch": 0.16733466933867736,
+      "pay_to_progress": 0.04809619238476954
+    },
+    {
+      "month": "2026-01-01",
+      "reviews": 887,
+      "avg_rating": 3.5986471251409244,
+      "ads_mismatch": 0.13416009019165728,
+      "pay_to_progress": 0.05186020293122886
+    },
+    {
+      "month": "2026-02-01",
+      "reviews": 557,
+      "avg_rating": 3.712746858168761,
+      "ads_mismatch": 0.12208258527827648,
+      "pay_to_progress": 0.05026929982046679
+    },
+    {
+      "month": "2026-03-01",
+      "reviews": 503,
+      "avg_rating": 3.463220675944334,
+      "ads_mismatch": 0.1312127236580517,
+      "pay_to_progress": 0.09542743538767395
+    },
+    {
+      "month": "2026-04-01",
+      "reviews": 445,
+      "avg_rating": 3.1730337078651685,
+      "ads_mismatch": 0.16853932584269662,
+      "pay_to_progress": 0.08314606741573034
+    },
+    {
+      "month": "2026-05-01",
+      "reviews": 448,
+      "avg_rating": 3.513392857142857,
+      "ads_mismatch": 0.140625,
+      "pay_to_progress": 0.08035714285714286
+    },
+    {
+      "month": "2026-06-01",
+      "reviews": 203,
+      "avg_rating": 4.083743842364532,
+      "ads_mismatch": 0.019704433497536946,
+      "pay_to_progress": 0.09852216748768473
+    },
+    {
+      "month": "2026-07-01",
+      "reviews": 172,
+      "avg_rating": 3.8488372093023258,
+      "ads_mismatch": 0.011627906976744186,
+      "pay_to_progress": 0.12790697674418605
+    },
+    {
+      "month": "2026-08-01",
+      "reviews": 167,
+      "avg_rating": 3.538922155688623,
+      "ads_mismatch": 0.011976047904191617,
+      "pay_to_progress": 0.11976047904191617
+    },
+    {
+      "month": "2026-09-01",
+      "reviews": 128,
+      "avg_rating": 4.1328125,
+      "ads_mismatch": 0.015625,
+      "pay_to_progress": 0.046875
+    },
+    {
+      "month": "2026-10-01",
+      "reviews": 166,
+      "avg_rating": 4.036144578313253,
+      "ads_mismatch": 0.03614457831325301,
+      "pay_to_progress": 0.10240963855421686
+    },
+    {
+      "month": "2026-11-01",
+      "reviews": 181,
+      "avg_rating": 3.8950276243093924,
+      "ads_mismatch": 0.06077348066298342,
+      "pay_to_progress": 0.0718232044198895
+    },
+    {
+      "month": "2026-12-01",
+      "reviews": 25,
+      "avg_rating": 3.28,
+      "ads_mismatch": 0.08,
+      "pay_to_progress": 0.08
+    }
+  ]
+}
