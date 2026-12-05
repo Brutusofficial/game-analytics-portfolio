@@ -7,21 +7,21 @@
 <meta name="description" content="Independent analysis of 6,000 Match Villains player reviews and a 50-level play log, by Furkan Emircan Öztuna.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
 /* VOICE: a product-launch page for an analysis: one idea per screen, huge numbers, very little text.
    IDEA: an Apple keynote reveal; each finding slides up out of the dark as you scroll.
    PICTURE: the giant figures (34%, 3.5 → 4.0, Level 35) and the charts on near-black glass.
-   COLOUR and TYPE: black, soft white, grey; one warm accent gradient (coral to rose) for key numbers; Inter, tight tracking.
+   COLOUR and TYPE: purple-black night, soft lavender white; a Vice City sunset gradient (orange, hot pink, violet) for key numbers; Geist, tight tracking.
    LAYOUT: centred column, full-height statement sections, wide chart cards; sticky blurred nav. */
-:root{color-scheme:dark;--bg:#000;--card:#111113;--ink:#f5f5f7;--ink2:#a1a1a6;--line:#2c2c2e;--a1:#ff6b5b;--a2:#ff4d8d;--blue:#2997ff}
+:root{color-scheme:dark;--bg:#07040d;--card:#120b1f;--ink:#f7f3ff;--ink2:#a89bbf;--line:#2a1d40;--a0:#ff8a3d;--a1:#ff3ea5;--a2:#a855f7;--blue:#c084fc}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Inter",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Geist",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(60% 40% at 50% 0%,rgba(168,85,247,.22),transparent 70%),radial-gradient(40% 30% at 90% 35%,rgba(255,62,165,.12),transparent 70%),radial-gradient(40% 30% at 5% 70%,rgba(168,85,247,.12),transparent 70%);background-attachment:fixed;-webkit-font-smoothing:antialiased}
 h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
 a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
-.grad{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad{background:linear-gradient(95deg,var(--a0) 0%,var(--a1) 45%,var(--a2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .js .reveal{opacity:0;transform:translateY(48px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
 .js .reveal.in{opacity:1;transform:none}
 .js .reveal.d1{transition-delay:.12s}.js .reveal.d2{transition-delay:.24s}.js .reveal.d3{transition-delay:.36s}
@@ -31,7 +31,7 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 <body>
 
 <style>
-nav{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav{position:sticky;top:0;z-index:10;background:rgba(7,4,13,.7);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.08)}
 nav .in{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px);height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 nav b{font-weight:600;font-size:15px;white-space:nowrap}
 nav .links{display:flex;gap:20px;font-size:13px;overflow-x:auto}
@@ -85,7 +85,7 @@ nav .links a:hover{color:var(--ink);text-decoration:none}
 .sec .kick{font-size:15px;font-weight:600;color:var(--a1);margin-bottom:10px}
 .sec h2{font-size:clamp(34px,5.4vw,64px);max-width:18ch}
 .sec .lede{font-size:clamp(18px,2vw,22px);color:var(--ink2);max-width:58ch;margin:20px 0 0;line-height:1.5}
-.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(16px,3vw,36px);margin-top:40px}
+.card{background:linear-gradient(180deg,rgba(168,85,247,.08),rgba(18,11,31,1) 40%);border:1px solid var(--line);border-radius:28px;padding:clamp(16px,3vw,36px);margin-top:40px}
 .card img{width:100%;height:auto;display:block}
 .cap{font-size:14px;color:var(--ink2);margin-top:12px}
 </style>
@@ -182,8 +182,9 @@ footer{max-width:1080px;margin:0 auto;padding:clamp(72px,10vw,120px) max(5vw,16p
 footer h2{font-size:clamp(30px,4.4vw,48px)}
 footer p{color:var(--ink2);margin:12px 0 26px}
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--ink);color:#000;font-weight:600;font-size:15px}
-.btn.ghost{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:linear-gradient(95deg,var(--a0),var(--a1) 50%,var(--a2));color:#fff;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--a2)}
 .btn:hover{text-decoration:none;opacity:.9}
 .mail{margin-top:22px;font-size:15px;color:var(--ink2)}
 </style>

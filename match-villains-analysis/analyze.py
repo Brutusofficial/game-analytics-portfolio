@@ -24,9 +24,11 @@ CHARTS = ROOT / "charts" / ("dark" if DARK else "")
 CHARTS.mkdir(exist_ok=True)
 
 NEG, POS, NEU = "#e34948", "#257de0", "#9aa0a6"
-INK, INK2, GRID = ("#f5f5f7", "#a1a1a6", "#2c2c2e") if DARK else ("#191919", "#666666", "#e6e6e6")
+if DARK:
+    NEG, POS, NEU = "#ff3ea5", "#a855f7", "#8b8199"
+INK, INK2, GRID = ("#f7f3ff", "#a89bbf", "#2a1d40") if DARK else ("#191919", "#666666", "#e6e6e6")
 plt.rcParams.update({
-    "font.family": "Inter", "font.size": 11, "axes.edgecolor": GRID,
+    "font.family": "Geist" if DARK else "Inter", "font.size": 11, "axes.edgecolor": GRID,
     "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2,
     "axes.spines.top": False, "axes.spines.right": False,
     "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.8,
@@ -120,7 +122,7 @@ def chart_trend(df: pd.DataFrame) -> None:
     ax1.set_ylim(2.8, 4.5)
     ax1.set_ylabel("Average rating")
     ax1.set_title("When the misleading-ad complaints stopped, the rating went up")
-    ax2.plot(m.index, m.ads, color="#f47230", linewidth=2, marker="o", markersize=5, label="Ads don't match the game")
+    ax2.plot(m.index, m.ads, color="#ff8a3d" if DARK else "#f47230", linewidth=2, marker="o", markersize=5, label="Ads don't match the game")
     ax2.plot(m.index, m.pay, color=NEG, linewidth=2, marker="o", markersize=5, label="Pay to progress / prices")
     ax2.set_ylabel("Share of all reviews (%)")
     ax2.legend(loc="upper right")
@@ -131,7 +133,7 @@ def chart_trend(df: pd.DataFrame) -> None:
 
 def chart_stage(st: pd.DataFrame) -> None:
     cols = ["Ads don't match the game", "Too difficult", "Pay to progress / prices", "Bugs, crashes, loading"]
-    colors = ["#f47230", "#7b5be0", "#e34948", "#9aa0a6"]
+    colors = ["#ff8a3d", "#a855f7", "#ff3ea5", "#8b8199"] if DARK else ["#f47230", "#7b5be0", "#e34948", "#9aa0a6"]
     fig, ax = plt.subplots(figsize=(8.5, 3.8))
     x = np.arange(len(st))
     w = 0.2

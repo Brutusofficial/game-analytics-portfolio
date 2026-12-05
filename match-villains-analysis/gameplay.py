@@ -16,12 +16,14 @@ import pandas as pd
 ROOT = Path(__file__).parent
 DARK = os.environ.get("CHART_THEME") == "dark"
 CHARTS = ROOT / "charts" / ("dark" if DARK else "")
-INK, INK2, GRID = ("#f5f5f7", "#a1a1a6", "#2c2c2e") if DARK else ("#191919", "#666666", "#e6e6e6")
+INK, INK2, GRID = ("#f7f3ff", "#a89bbf", "#2a1d40") if DARK else ("#191919", "#666666", "#e6e6e6")
 CHARTS.mkdir(parents=True, exist_ok=True)
-SHADE = "#3b1f22" if DARK else "#fbe9e7"
+SHADE = "#2a1033" if DARK else "#fbe9e7"
 BLUE, RED, GREEN, ORANGE, PURPLE = "#257de0", "#e34948", "#1baa6a", "#f47230", "#7b5be0"
+if DARK:
+    BLUE, RED, GREEN, ORANGE, PURPLE = "#a855f7", "#ff3ea5", "#2dd4bf", "#ff8a3d", "#f7f3ff"
 plt.rcParams.update({
-    "font.family": "Inter", "font.size": 11, "axes.edgecolor": GRID,
+    "font.family": "Geist" if DARK else "Inter", "font.size": 11, "axes.edgecolor": GRID,
     "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2,
     "axes.spines.top": False, "axes.spines.right": False,
     "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.8,
