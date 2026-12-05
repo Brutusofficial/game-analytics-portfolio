@@ -5,6 +5,7 @@ Theme analysis of 6,000 Google Play reviews (collected with collect_reviews.py).
 Run:  python analyze.py   ->  charts/ + results.json
 """
 import json
+import os
 import warnings
 import re
 from pathlib import Path
@@ -18,11 +19,12 @@ from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 warnings.filterwarnings("ignore", message="This pattern is interpreted as a regular expression")
 
 ROOT = Path(__file__).parent
-CHARTS = ROOT / "charts"
+DARK = os.environ.get("CHART_THEME") == "dark"
+CHARTS = ROOT / "charts" / ("dark" if DARK else "")
 CHARTS.mkdir(exist_ok=True)
 
 NEG, POS, NEU = "#e34948", "#257de0", "#9aa0a6"
-INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
+INK, INK2, GRID = ("#f5f5f7", "#a1a1a6", "#2c2c2e") if DARK else ("#191919", "#666666", "#e6e6e6")
 plt.rcParams.update({
     "font.family": "Inter", "font.size": 11, "axes.edgecolor": GRID,
     "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2,
@@ -30,6 +32,7 @@ plt.rcParams.update({
     "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.8,
     "axes.titleweight": "semibold", "axes.titlesize": 13, "axes.titlecolor": INK,
     "figure.dpi": 150, "savefig.bbox": "tight", "legend.frameon": False,
+    "savefig.transparent": DARK, "legend.labelcolor": INK if DARK else "black", "text.color": INK,
 })
 
 # Each theme is a set of phrases; I checked random samples of every theme by hand.

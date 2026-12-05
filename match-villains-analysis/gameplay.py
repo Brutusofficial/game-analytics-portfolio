@@ -6,6 +6,7 @@ Run:  python gameplay.py   (reads data/play_log.xlsx, writes charts/difficulty_c
 The log was filled in by hand while playing, one row per level.
 """
 import json
+import os
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -13,8 +14,11 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).parent
-CHARTS = ROOT / "charts"
-INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
+DARK = os.environ.get("CHART_THEME") == "dark"
+CHARTS = ROOT / "charts" / ("dark" if DARK else "")
+INK, INK2, GRID = ("#f5f5f7", "#a1a1a6", "#2c2c2e") if DARK else ("#191919", "#666666", "#e6e6e6")
+CHARTS.mkdir(parents=True, exist_ok=True)
+SHADE = "#3b1f22" if DARK else "#fbe9e7"
 BLUE, RED, GREEN, ORANGE, PURPLE = "#257de0", "#e34948", "#1baa6a", "#f47230", "#7b5be0"
 plt.rcParams.update({
     "font.family": "Inter", "font.size": 11, "axes.edgecolor": GRID,
@@ -23,6 +27,7 @@ plt.rcParams.update({
     "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.8,
     "axes.titleweight": "semibold", "axes.titlesize": 13, "axes.titlecolor": INK,
     "figure.dpi": 150, "savefig.bbox": "tight", "legend.frameon": False,
+    "savefig.transparent": DARK, "legend.labelcolor": INK if DARK else "black", "text.color": INK,
 })
 
 
@@ -64,7 +69,7 @@ def chart(df: pd.DataFrame, split: int, offer_level: int) -> None:
     fig, (a0, a1, a2) = plt.subplots(3, 1, figsize=(10, 7.2), sharex=True,
                                      gridspec_kw={"height_ratios": [0.55, 1.3, 1.1]})
     for a in (a0, a1, a2):
-        a.axvspan(split + 0.5, df.level.max() + 0.7, color="#fbe9e7", zorder=0)
+        a.axvspan(split + 0.5, df.level.max() + 0.7, color=SHADE, zorder=0)
     # 1. what the game shows
     a0.scatter(df.level[df.is_unlock], np.full(df.is_unlock.sum(), 2), color=GREEN, s=36, label="New item / booster / feature")
     a0.scatter(df.level[df.is_heist], np.full(df.is_heist.sum(), 1), color=ORANGE, s=36, marker="s", label="Heist story / reward")
