@@ -7,20 +7,22 @@
 <meta name="description" content="Furkan Emircan Öztuna’dan 6.000 Match Villains oyuncu yorumu ve 50 seviyelik oyun kaydının bağımsız analizi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Lilita+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="fonts/heist-display.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Heist Display";src:url(fonts/heist-display.woff2) format("woff2"),url(fonts/heist-display.woff) format("woff");font-display:swap}
 /* VOICE: a product-launch page for an analysis: one idea per screen, huge numbers, very little text.
    IDEA: an Apple keynote reveal; each finding slides up out of the dark as you scroll.
    PICTURE: the giant figures (34%, 3.5 → 4.0, Level 35) and the charts on near-black glass.
-   COLOUR and TYPE: the game's own world: royal-purple night, lavender, cartoon gold and lava orange; chunky Lilita One for headlines and numbers, Geist for text.
+   COLOUR and TYPE: the game's own world: royal-purple night, lavender, cartoon gold and lava orange; chunky Heist Display (Lilita One + Turkish letters) for headlines and numbers, Geist for text.
    LAYOUT: centred column, full-height statement sections, wide chart cards; sticky blurred nav. */
 :root{color-scheme:dark;--bg:#140a3a;--card:#22125a;--ink:#fff8e7;--ink2:#c3baea;--line:#3d2b85;--a0:#ffe066;--a1:#ffb020;--a2:#ff7a1a;--blue:#ffd84d;--deep:#2a0f6b}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Geist",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(70% 45% at 50% 0%,rgba(123,63,228,.55),transparent 70%),radial-gradient(45% 35% at 95% 40%,rgba(43,75,214,.35),transparent 70%),radial-gradient(45% 35% at 0% 75%,rgba(123,63,228,.35),transparent 70%);background-attachment:fixed;-webkit-font-smoothing:antialiased}
 h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
-h1,h2,.big{font-family:"Lilita One","Geist",sans-serif;font-weight:400!important;letter-spacing:.005em!important}
+h1,h2,.big{font-family:"Heist Display","Geist",sans-serif;font-weight:400!important;letter-spacing:.005em!important}
 a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 .grad{filter:drop-shadow(0 5px 0 var(--deep));background:linear-gradient(180deg,var(--a0) 0%,var(--a1) 55%,var(--a2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .js .reveal{opacity:0;transform:translateY(48px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
@@ -171,7 +173,7 @@ nav .lang a.on{background:var(--a1);color:#2a0f6b}
   <div class="kick reveal">05 · Öneriler</div>
   <h2 class="reveal d1">Sırada test edeceklerim.</h2>
   <ol class="recs">
-    <li class="reveal"><div><h3>Reklam uyumsuzluğunu bir retention sorunu olarak ele almak.</h3><p>Soygun fantezisinin yanında gerçek oynanışı da gösteren reklam görsellerini test edip, görsel bazında 1. gün retention’ı ve puanı karşılaştırmak.</p></div></li>
+    <li class="reveal"><div><h3>Reklam uyumsuzluğunu bir retention sorunu olarak ele almak.</h3><p>Soygun temasının yanında gerçek oynanışı da gösteren reklamları test edip, reklam bazında 1. gün retention’ı ve puanı karşılaştırmak.</p></div></li>
     <li class="reveal"><div><h3>Soygunu erken oynanabilir yapmak.</h3><p>İlk 10–15 seviyede kısa, oynanabilir bir soygun anı, yeni oyuncuların oyunu indirme sebebini karşılar. 1. ve 7. gün retention üzerinden A/B test edilebilir.</p></div></li>
     <li class="reveal"><div><h3>Geri dönen reklam şikâyetlerini izlemek.</h3><p>Payları eylülden beri her ay artıyor. O dönemde hangi kampanyaların başladığına bakmak gerek.</p></div></li>
     <li class="reveal"><div><h3>Oyunun ortasını korumak.</h3><p>Para ödemeden ilerleyememe şikâyetleri bağlı oyunculardan geliyor ve topluluk da onlara katılıyor. Şikâyetlerin yoğunlaştığı seviyelerde zorluk ve ekonomi gözden geçirilmeli.</p></div></li>
