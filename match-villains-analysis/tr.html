@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match Villains Oyuncu Analizi</title>
+<meta name="description" content="Furkan Emircan Öztuna’dan 6.000 Match Villains oyuncu yorumu ve 50 seviyelik oyun kaydının bağımsız analizi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Lilita+One&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* VOICE: a product-launch page for an analysis: one idea per screen, huge numbers, very little text.
+   IDEA: an Apple keynote reveal; each finding slides up out of the dark as you scroll.
+   PICTURE: the giant figures (34%, 3.5 → 4.0, Level 35) and the charts on near-black glass.
+   COLOUR and TYPE: the game's own world: royal-purple night, lavender, cartoon gold and lava orange; chunky Lilita One for headlines and numbers, Geist for text.
+   LAYOUT: centred column, full-height statement sections, wide chart cards; sticky blurred nav. */
+:root{color-scheme:dark;--bg:#140a3a;--card:#22125a;--ink:#fff8e7;--ink2:#c3baea;--line:#3d2b85;--a0:#ffe066;--a1:#ffb020;--a2:#ff7a1a;--blue:#ffd84d;--deep:#2a0f6b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Geist",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(70% 45% at 50% 0%,rgba(123,63,228,.55),transparent 70%),radial-gradient(45% 35% at 95% 40%,rgba(43,75,214,.35),transparent 70%),radial-gradient(45% 35% at 0% 75%,rgba(123,63,228,.35),transparent 70%);background-attachment:fixed;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+h1,h2,.big{font-family:"Lilita One","Geist",sans-serif;font-weight:400!important;letter-spacing:.005em!important}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.grad{filter:drop-shadow(0 5px 0 var(--deep));background:linear-gradient(180deg,var(--a0) 0%,var(--a1) 55%,var(--a2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.js .reveal{opacity:0;transform:translateY(48px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.12s}.js .reveal.d2{transition-delay:.24s}.js .reveal.d3{transition-delay:.36s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:rgba(20,10,58,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav .in{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px);height:52px;display:flex;align-items:center;gap:16px}
+nav .links{margin-left:auto}
+nav b{font-weight:600;font-size:15px;white-space:nowrap}
+nav .links{display:flex;gap:20px;font-size:13px;overflow-x:auto}
+nav .links a{color:var(--ink2);white-space:nowrap;min-height:44px;display:flex;align-items:center}
+nav .links a:hover{color:var(--ink);text-decoration:none}
+@media(max-width:520px){nav .links a.hide,nav .cs{display:none}}
+nav .lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px;margin-left:4px;flex:none}
+nav .lang a{display:flex;align-items:center;color:var(--ink2);min-height:28px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600}
+nav .lang a.on{background:var(--a1);color:#2a0f6b}
+</style>
+<nav><div class="in"><b>Match Villains<span class="cs"> · Vaka analizi</span></b><div class="links"><a class="hide" href="#reviews">Yorumlar</a><a class="hide" href="#playlog">Oyun kaydı</a><a href="#recs">Öneriler</a><a href="https://github.com/Brutusofficial/game-analytics-portfolio/tree/main/match-villains-analysis">GitHub</a></div><div class="lang"><a href="./" lang="en">EN</a><a class="on" href="tr.html" aria-current="page">TR</a></div></div></nav>
+
+<style>
+.hero{min-height:calc(100svh - 52px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:64px max(5vw,16px)}
+.eyebrow{font-size:14px;font-weight:600;color:var(--ink2);letter-spacing:.01em;margin-bottom:22px}
+.hero h1{font-size:clamp(46px,8.6vw,108px);max-width:12ch;line-height:1}
+.hero p{font-size:clamp(18px,2.2vw,24px);color:var(--ink2);max-width:36ch;margin:26px auto 0;line-height:1.4}
+.cue{margin-top:56px;font-size:13px;color:var(--ink2);display:flex;flex-direction:column;align-items:center;gap:8px}
+.cue i{width:1px;height:42px;background:linear-gradient(var(--ink2),transparent);animation:drop 2s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+</style>
+<header class="hero" id="hero">
+  <div class="eyebrow reveal">Bağımsız vaka analizi · Good Job Games ile bağlantılı değildir</div>
+  <h1 class="reveal d1">Oyuncular neden gidiyor? <span class="grad">Oyun nerede zorlaşıyor?</span></h1>
+  <p class="reveal d2">6.000 Google Play yorumu. Tek tek oynanıp kaydı tutulan 50 seviye. Tek ve net bir hikâye.</p>
+  <div class="cue reveal d3">Aşağı kaydır<i></i></div>
+</header>
+
+<style>
+.stat{min-height:86svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:72px max(5vw,16px)}
+.stat .big{font-size:clamp(84px,18vw,210px);font-weight:800;letter-spacing:-.05em;line-height:.95;white-space:nowrap}
+.stat .big.mid{font-size:clamp(64px,13vw,160px)}
+.stat p{font-size:clamp(20px,2.6vw,30px);font-weight:600;letter-spacing:-.02em;max-width:24ch;margin:22px auto 0;line-height:1.25}
+.stat small{display:block;margin-top:16px;font-size:15px;color:var(--ink2);max-width:46ch}
+</style>
+<section class="stat">
+  <div class="big grad reveal">%<span data-count="34">34</span></div>
+  <p class="reveal d1">1–2 yıldızlı yorumların oranı: oyunun reklamlarına hiç benzemediğini söylüyorlar.</p>
+  <small class="reveal d2">%10’u da oyunu Candy Crush ya da Royal Match kopyası olarak görüyor. Reklamlardan bahseden yorumların ortalaması 1,5 yıldız.</small>
+</section>
+<section class="stat">
+  <div class="big mid grad reveal">3,5 → 4,0</div>
+  <p class="reveal d1">Haziran 2026’da reklam şikâyetleri azalınca aylık puan böyle değişti.</p>
+  <small class="reveal d2">Bu şikâyetler tüm yorumların yaklaşık %15’inden %1–2’ye indi; ekimden beri yavaş yavaş geri geliyor.</small>
+</section>
+<section class="stat">
+  <div class="big mid grad reveal">35. seviye</div>
+  <p class="reveal d1">Oyun kaydımdaki ilk ücretli teklif. İlk kaybımdan bir seviye önce.</p>
+  <small class="reveal d2">34 seviye boyunca oyun kaybetmeme hiç izin vermedi. Sonra 799 TL’lik bir coin paketi ve bir duvar geldi.</small>
+</section>
+
+<style>
+.sec{max-width:1080px;margin:0 auto;padding:clamp(72px,10vw,140px) max(5vw,16px) 0}
+.sec .kick{font-size:15px;font-weight:600;color:var(--a1);margin-bottom:10px}
+.sec h2{font-size:clamp(34px,5.4vw,64px);max-width:18ch}
+.sec .lede{font-size:clamp(18px,2vw,22px);color:var(--ink2);max-width:58ch;margin:20px 0 0;line-height:1.5}
+.card{background:linear-gradient(180deg,#2c1870,#1b0e4c 45%);border:1px solid var(--line);border-radius:28px;padding:clamp(16px,3vw,36px);margin-top:40px}
+.card img{width:100%;height:auto;display:block}
+.cap{font-size:14px;color:var(--ink2);margin-top:12px}
+</style>
+<section class="sec" id="reviews">
+  <div class="kick reveal">01 · Yorumlar</div>
+  <h2 class="reveal d1">En büyük şikâyet oyunun kendisi değil, pazarlaması.</h2>
+  <p class="lede reveal d2">En yeni 6.000 İngilizce yorumu topladım ve her birini konusuna göre etiketledim. Yanıltıcı reklamlar diğer tüm şikâyetlerin açık ara önünde. İyi tarafı: 4–5 yıldızlı yorumların %37’sinde “eğlenceli, rahatlatıcı, bağımlılık yapıcı” geçiyor ve oyuncular zorunlu reklam olmamasını çok seviyor.</p>
+  <div class="card reveal"><a href="charts/themes.png"><img src="charts/game/themes.png" alt="Çubuk grafik: her konudan bahseden 1–2 ve 4–5 yıldızlı yorumların payı; olumsuz yorumların %34’üyle reklam-oyun uyumsuzluğu ilk sırada." loading="lazy"></a>
+  <div class="cap">Google Play, Ekim 2025 – Aralık 2026. Grafikler İngilizcedir.</div></div>
+</section>
+
+<section class="sec">
+  <div class="kick reveal">02 · Zaman içinde</div>
+  <h2 class="reveal d1">Reklamı düzelt, puan da düzelsin.</h2>
+  <p class="lede reveal d2">Haziran 2026’da yanıltıcı reklam şikâyetleri neredeyse kaybolunca ortalama puan 4,0 civarına çıktı. Aynı dönemde “ilerlemek için para ödemek gerekiyor” şikâyetleri iki katına çıktı. Bu şikâyetler en çok “faydalı” oyu alanlar: yorum başına 6,2 oy, reklam şikâyetlerinde ise 2,2.</p>
+  <div class="card reveal"><a href="charts/rating_trend.png"><img src="charts/game/rating_trend.png" alt="Haziran 2026’dan itibaren aylık ortalama puan 4,0’a yükselirken yanıltıcı reklam şikâyetleri %15’ten %1–2’ye düşüyor." loading="lazy"></a></div>
+</section>
+
+<style>
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+@media(max-width:760px){.cmp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.tile{background:linear-gradient(180deg,#2c1870,#22125a);border:1px solid var(--line);border-radius:22px;padding:22px}
+.tile .k{font-size:14px;color:var(--ink2)}
+.tile .v{display:flex;align-items:baseline;gap:12px;margin-top:10px;flex-wrap:wrap}
+.tile .v span{font-size:clamp(28px,3.4vw,38px);font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+.tile .v span.after{color:var(--a1)}
+.tile .v em{font-style:normal;color:var(--ink2);font-size:15px}
+.legend{display:flex;gap:18px;font-size:14px;color:var(--ink2);margin-top:20px;flex-wrap:wrap}
+.legend b{color:var(--ink);font-weight:600}.legend b.a{color:var(--a1)}
+</style>
+<section class="sec" id="playlog">
+  <div class="kick reveal">03 · Oyun kaydım</div>
+  <h2 class="reveal d1">34 kolay galibiyet. Sonra bir teklif. Sonra bir duvar.</h2>
+  <p class="lede reveal d2">1’den 50’ye kadar her seviyeyi kaydettim: verilen hamle, deneme sayısı, kalan hamle, booster, teklifler ve açılan yenilikler. İlk 34 seviye öğretiyor ve ödüllendiriyor; her 2–3 seviyede yeni bir şey açılıyor. 35. seviyeden itibaren oyun para istemeye başlıyor ve zorluk kümeler hâlinde artıyor, aralarda kolay “nefes” seviyeleri var.</p>
+  <div class="card reveal"><a href="charts/difficulty_curve.png"><img src="charts/game/difficulty_curve.png" alt="1–50. seviyeler: 35. seviyeye kadar hep ilk denemede galibiyet, sonra çok sayıda tekrar; ilk ücretli teklif 35. seviyede." loading="lazy"></a>
+  <div class="cap">Tek oyuncu, tek cihaz. Birkaç seviyenin başlangıç hamlesi kaydedilmedi.</div></div>
+  <div class="legend reveal"><span><b>1–34. seviyeler</b></span><span>→</span><span><b class="a">35–50. seviyeler</b></span></div>
+  <div class="cmp">
+    <div class="tile reveal"><div class="k">İlk denemede kazanılan</div><div class="v"><span>34/34</span><em>→</em><span class="after">7/16</span></div></div>
+    <div class="tile reveal d1"><div class="k">Başarısız deneme</div><div class="v"><span>0</span><em>→</em><span class="after">24</span></div></div>
+    <div class="tile reveal d2"><div class="k">Ortalama başlangıç hamlesi</div><div class="v"><span>29,9</span><em>→</em><span class="after">22,5</span></div></div>
+    <div class="tile reveal"><div class="k">Kazanınca kalan hamle</div><div class="v"><span>%38</span><em>→</em><span class="after">%19</span></div></div>
+    <div class="tile reveal d1"><div class="k">Booster kullanılan seviye</div><div class="v"><span>%0</span><em>→</em><span class="after">%88</span></div></div>
+    <div class="tile reveal d2"><div class="k">Yeni eşya ve özellik</div><div class="v"><span>13</span><em>→</em><span class="after">2</span></div></div>
+  </div>
+</section>
+
+<style>
+.pairs{margin-top:40px;display:grid;gap:14px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:0;background:linear-gradient(180deg,#2c1870,#22125a);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+@media(max-width:700px){.pair{grid-template-columns:minmax(0,1fr)}}
+.pair>div{padding:22px 24px}
+.pair .say{font-size:clamp(20px,2.4vw,26px);font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.pair .say small{display:block;font-size:14px;font-weight:500;color:var(--ink2);letter-spacing:0;margin-top:8px}
+.pair .does{border-left:1px solid var(--line);color:var(--ink2)}
+@media(max-width:700px){.pair .does{border-left:0;border-top:1px solid var(--line)}}
+.pair .does b{display:block;color:var(--ink);font-size:13px;font-weight:600;margin-bottom:6px}
+</style>
+<section class="sec">
+  <div class="kick reveal">04 · Hepsini birleştirince</div>
+  <h2 class="reveal d1">Oyuncuların söylediği, oyunun yaptığıyla örtüşüyor.</h2>
+  <div class="pairs">
+    <div class="pair reveal"><div class="say">“Reklamlara hiç benzemiyor.”<small>Çoğunlukla 100. seviyenin altındaki oyuncular</small></div><div class="does"><b>Oyun kaydım</b>Soygun teması kısa hikâye ve ödül anlarında görünüyor. Oynanışın kendisi klasik match-3.</div></div>
+    <div class="pair reveal"><div class="say">“İlerlemek için para ödemek zorundasın.”<small>Çoğunlukla 100–999. seviyeler; en çok oy alan şikâyet</small></div><div class="does"><b>Oyun kaydım</b>Sıkıştırma 35. seviyede başlıyor: önce ilk teklif, sonra daha az hamle ve ilk kayıplar.</div></div>
+    <div class="pair reveal"><div class="say">“Çok zor.”<small>1.000. seviyeyi geçmiş eski oyuncular</small></div><div class="does"><b>Oyun kaydım</b>38–45. seviyelerde bile zorluk kümeler hâlinde geliyor, aralarda kolay nefes seviyeleri var.</div></div>
+  </div>
+</section>
+
+<style>
+.recs{list-style:none;padding:0;margin:40px 0 0;counter-reset:r;display:grid;gap:2px}
+.recs li{counter-increment:r;display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;padding:26px 0;border-top:1px solid var(--line)}
+.recs li::before{content:counter(r,decimal-leading-zero);font-size:28px;font-weight:700;letter-spacing:-.03em;color:var(--a1)}
+.recs h3{font-size:clamp(22px,2.6vw,28px)}
+.recs p{margin:8px 0 0;color:var(--ink2);max-width:62ch}
+</style>
+<section class="sec" id="recs">
+  <div class="kick reveal">05 · Öneriler</div>
+  <h2 class="reveal d1">Sırada test edeceklerim.</h2>
+  <ol class="recs">
+    <li class="reveal"><div><h3>Reklam uyumsuzluğunu bir retention sorunu olarak ele almak.</h3><p>Soygun fantezisinin yanında gerçek oynanışı da gösteren reklam görsellerini test edip, görsel bazında 1. gün retention’ı ve puanı karşılaştırmak.</p></div></li>
+    <li class="reveal"><div><h3>Soygunu erken oynanabilir yapmak.</h3><p>İlk 10–15 seviyede kısa, oynanabilir bir soygun anı, yeni oyuncuların oyunu indirme sebebini karşılar. 1. ve 7. gün retention üzerinden A/B test edilebilir.</p></div></li>
+    <li class="reveal"><div><h3>Geri dönen reklam şikâyetlerini izlemek.</h3><p>Payları eylülden beri her ay artıyor. O dönemde hangi kampanyaların başladığına bakmak gerek.</p></div></li>
+    <li class="reveal"><div><h3>Oyunun ortasını korumak.</h3><p>Para ödemeden ilerleyememe şikâyetleri bağlı oyunculardan geliyor ve topluluk da onlara katılıyor. Şikâyetlerin yoğunlaştığı seviyelerde zorluk ve ekonomi gözden geçirilmeli.</p></div></li>
+    <li class="reveal"><div><h3>“Zorunlu reklam yok” özelliğini öne çıkarmaya devam etmek.</h3><p>Oyunun en çok övülen yönlerinden biri.</p></div></li>
+  </ol>
+</section>
+
+<style>
+.method{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px;font-size:15px;color:var(--ink2)}
+@media(max-width:700px){.method{grid-template-columns:minmax(0,1fr)}}
+.method h3{font-size:17px;color:var(--ink);letter-spacing:-.01em;margin-bottom:6px}
+footer{max-width:1080px;margin:0 auto;padding:clamp(72px,10vw,120px) max(5vw,16px) 64px;text-align:center}
+footer h2{font-size:clamp(30px,4.4vw,48px)}
+footer p{color:var(--ink2);margin:12px 0 26px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:linear-gradient(180deg,var(--a0),var(--a1));color:#2a0f6b;font-weight:700;font-size:15px;box-shadow:0 4px 0 #b4560e}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--a1)}
+.btn:hover{text-decoration:none;opacity:.9}
+.mail{margin-top:22px;font-size:15px;color:var(--ink2)}
+</style>
+<section class="sec">
+  <div class="kick reveal">Yöntem</div>
+  <div class="method reveal">
+    <div><h3>Nasıl yaptım</h3>Yorumları Python (google-play-scraper) ile topladım ve rastgele örnekleri okuyarak kontrol ettiğim ifade kalıplarıyla etiketledim; VADER duygu skoru yıldız puanlarıyla uyumlu (ρ = 0,59). Oyun kaydını her seviyeden sonra elle doldurdum ve Python ile analiz ettim.</div>
+    <div><h3>Sınırlar</h3>Yorum yazanlar oyuncuların rastgele bir örneği değil, eğilimler nedensellik değil ilişki gösteriyor ve oyun kaydı tek bir oyuncunun ilk 50 seviyesi. Buradaki her şey herkese açık yorumlardan ve kendi oyunumdan geliyor; şirket içi verilere erişimim yok.</div>
+  </div>
+</section>
+
+<footer>
+  <h2 class="reveal">Furkan Emircan Öztuna</h2>
+  <p class="reveal d1">Veri Bilimi (FinTech) Yüksek Lisans, University of Greenwich · İstanbul’da ürün ve oyun analitiği pozisyonlarına açığım</p>
+  <div class="btns reveal d2">
+    <a class="btn" href="https://www.linkedin.com/in/emircanoztuna/">LinkedIn</a>
+    <a class="btn ghost" href="https://brutusofficial.github.io/game-analytics-portfolio/">Tüm portfolyo</a>
+    <a class="btn ghost" href="https://github.com/Brutusofficial/game-analytics-portfolio/tree/main/match-villains-analysis">GitHub’da kod</a>
+  </div>
+  <div class="mail reveal d3">emircanoztuna@gmail.com</div>
+</footer>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const els = document.querySelectorAll('.reveal');
+if (reduce || !('IntersectionObserver' in window)) {
+  els.forEach(e => e.classList.add('in'));
+} else {
+  const io = new IntersectionObserver(entries => {
+    for (const en of entries) if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  }, {threshold: 0.1});
+  els.forEach(e => io.observe(e));
+  const c = document.querySelector('[data-count]');
+  if (c) {
+    const target = +c.dataset.count; c.textContent = '0';
+    const co = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) return; co.disconnect();
+      const t0 = performance.now();
+      const step = t => { const p = Math.min(1, (t - t0) / 1200); c.textContent = Math.round(target * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }, {threshold: 0.5});
+    co.observe(c);
+  }
+  const hero = document.getElementById('hero');
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 40) els.forEach(e => e.classList.add('in'));
+      const p = Math.min(1, scrollY / (innerHeight * 0.8));
+      hero.style.opacity = String(1 - p * 0.85);
+      hero.style.transform = `scale(${1 - p * 0.06})`;
+      ticking = false;
+    });
+  }, {passive: true});
+}
+}
+</script>
+</body>
+</html>

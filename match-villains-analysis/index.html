@@ -33,14 +33,18 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 
 <style>
 nav{position:sticky;top:0;z-index:10;background:rgba(20,10,58,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.08)}
-nav .in{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px);height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav .in{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px);height:52px;display:flex;align-items:center;gap:16px}
+nav .links{margin-left:auto}
 nav b{font-weight:600;font-size:15px;white-space:nowrap}
 nav .links{display:flex;gap:20px;font-size:13px;overflow-x:auto}
 nav .links a{color:var(--ink2);white-space:nowrap;min-height:44px;display:flex;align-items:center}
 nav .links a:hover{color:var(--ink);text-decoration:none}
 @media(max-width:520px){nav .links a.hide,nav .cs{display:none}}
+nav .lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px;margin-left:4px;flex:none}
+nav .lang a{display:flex;align-items:center;color:var(--ink2);min-height:28px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600}
+nav .lang a.on{background:var(--a1);color:#2a0f6b}
 </style>
-<nav><div class="in"><b>Match Villains<span class="cs"> · Case study</span></b><div class="links"><a class="hide" href="#reviews">Reviews</a><a class="hide" href="#playlog">Play log</a><a href="#recs">Recommendations</a><a href="https://github.com/Brutusofficial/game-analytics-portfolio/tree/main/match-villains-analysis">GitHub</a></div></div></nav>
+<nav><div class="in"><b>Match Villains<span class="cs"> · Case study</span></b><div class="links"><a class="hide" href="#reviews">Reviews</a><a class="hide" href="#playlog">Play log</a><a class="hide" href="#recs">Recommendations</a><a href="https://github.com/Brutusofficial/game-analytics-portfolio/tree/main/match-villains-analysis">GitHub</a></div><div class="lang"><a class="on" href="./" aria-current="page">EN</a><a href="tr.html" lang="tr">TR</a></div></div></nav>
 
 <style>
 .hero{min-height:calc(100svh - 52px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:64px max(5vw,16px)}
