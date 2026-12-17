@@ -65,7 +65,7 @@ These groups are small, so read this as a direction, not a measurement.
 
 What stands out:
 
-- **A generous onboarding.** For 34 levels the game never let me lose and introduced a new item, booster or feature roughly every 2–3 levels, with a heist story moment about every 5 levels.
+- **A generous onboarding.** I passed each of the first 34 levels on the first try (my own play, luck and level design all play a part), and the game introduced a new item, booster or feature roughly every 2–3 levels, with a heist story moment about every 5 levels.
 - **The offer comes right before the wall.** The first paid offer (a 799 TRY coin pack during a heist event) appeared at level 35. At level 36 I failed for the first time and lost my win-streak reward, and levels 38–40 each took 4 attempts.
 - **A sawtooth curve.** Hard clusters (38–40, 44–45) are followed by easy relief levels (41, 43, 46–49). That is a common way to keep players motivated, but it also means the hardest levels arrive while the player has just been shown how to pay.
 - **The heist fantasy is mostly told, not played.** In 50 levels the heist theme appeared as short story and reward moments, while the gameplay stayed classic match-3. That matches the #1 review complaint: players who install for the heist puzzles in the ads find a different game.

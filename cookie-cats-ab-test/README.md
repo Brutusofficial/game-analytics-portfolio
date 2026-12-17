@@ -13,7 +13,7 @@ Most analyses of this dataset stop at "gate 30 wins, p = 0.002". I ran the stand
 | Median rounds in 14 days | 17 | 16 | −1 | Borderline (p = 0.051) |
 | Players in group | 44,699 | 45,489 | +790 | **Sample ratio mismatch (p = 0.009)** |
 
-**Recommendation:** keep the gate at level 30, because every signal points the same way and nothing suggests level 40 is better. But treat the "4.3% drop in day-7 retention" as an upper bound, not a clean causal effect. Before using this number in a business case, find out why the split was uneven and re-run the test with a validated assignment, measuring revenue as well as retention.
+**Recommendation:** keep the gate at level 30, because every signal points the same way and nothing suggests level 40 is better. But read the "4.3% drop in day-7 retention" with caution until the allocation imbalance is investigated: an SRM shows that something went wrong, not in which direction or by how much the estimate is biased. Before using this number in a business case, find out why the split was uneven and re-run the test with a validated assignment, measuring revenue as well as retention.
 
 ## 1. Standard analysis
 
@@ -27,7 +27,7 @@ Most analyses of this dataset stop at "gate 30 wins, p = 0.002". I ran the stand
 
 ## 2. Was the split clean?
 
-**Sample ratio mismatch.** Players were meant to be split 50/50, but the test group has 790 more players than the control group. A chi-square test says a gap this large happens by chance less than 1% of the time (p = 0.009). In practice an SRM usually means something went wrong in assignment or logging, and it makes every result above less trustworthy.
+**Sample ratio mismatch.** Assuming the intended split was 50/50 (the original design is not documented, so this is my assumption), but the test group has 790 more players than the control group. A chi-square test says a gap this large happens by chance less than 1% of the time (p = 0.009). In practice an SRM usually means something went wrong in assignment or logging, and it makes every result above less trustworthy.
 
 **The groups differ before the gate can matter.** A gate at level 30 cannot affect anything a player does in their first 20 rounds, yet:
 
