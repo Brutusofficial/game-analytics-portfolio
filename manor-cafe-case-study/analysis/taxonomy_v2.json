@@ -1,0 +1,19 @@
+[
+ ["T01","Difficulty","How hard levels are: moves, unbeatable or unfair boards, luck.","Zorluk: hamle sayısı, geçilemeyen/haksız bölümler, şans."],
+ ["T02","Monetization","Spending REAL money: purchase pressure, pack prices, pay-to-progress, unwanted charges.","Gerçek para: satın alma baskısı, paket fiyatları, para vermeden ilerleyememe."],
+ ["T03","Game Economy","In-game resources other than stars: coins, boosters, lives, extra moves, rewards earned or spent.","Yıldız dışındaki oyun içi kaynaklar: coin, booster, can, ek hamle, ödüller."],
+ ["T04","Star Economy","Stars: star cost of tasks/decor items, stars earned per level, balance of earning vs spending.","Yıldızlar: görevlerin yıldız maliyeti, level başına kazanılan yıldız."],
+ ["T05","Decoration","Decorating/renovating: choices, freedom, how the decor looks.","Dekorasyon: seçenekler, özgürlük, dekorların güzelliği."],
+ ["T06","Content Availability","Running out of things to do: waiting for new tasks, episodes, areas, levels.","Yapacak şey kalmaması: yeni görev, episode, alan, level beklemek."],
+ ["T07","Story & Characters","Story, characters, dialogue, cut-scenes.","Hikâye, karakterler, diyaloglar."],
+ ["T08","Live Ops","Timed events, tournaments, races, passes, bonus levels, seasonal content.","Süreli etkinlikler, turnuvalar, yarışlar, pass, sezon içerikleri."],
+ ["T09","Technical Issues","Crashes, freezing, not loading, bugs, glitches, connection errors.","Çökme, donma, açılmama, bug, bağlantı hataları."],
+ ["T10","Advertising","Ads inside the game (too many, none, rewarded ads) or misleading ad videos.","Oyun içi reklamlar ya da yanıltıcı reklam videoları."],
+ ["T11","Social Features","Teams, clubs, friends, sending/asking lives, team chat.","Takımlar, kulüpler, arkadaşlar, can gönderme."],
+ ["T12","User Experience","UI friction: pop-ups, rating prompts, interruptions, slow screens, controls.","Arayüz sorunları: pop-up, puan isteme, araya girme, yavaş ekranlar."],
+ ["T13","Player Enjoyment","General verdict on fun: fun, relaxing, addictive, boring, stressful, not fun anymore. Add it whenever the review gives an overall judgement, even next to a specific complaint.","Genel keyif yargısı: eğlenceli, rahatlatıcı, sıkıcı, stresli, eskisi gibi değil. Belirli bir şikâyet olsa bile genel yargı varsa eklenir."],
+ ["T14","Graphics & Art","Graphics, colours, art style, visuals, logo.","Grafik, renkler, sanat tarzı, görsellik, logo."],
+ ["T15","Customer Support","Contact with support, quality of replies from the team.","Destek ekibiyle iletişim, cevapların kalitesi."],
+ ["T16","Account & Progress Loss","Lost progress, changing phone, login/account recovery, saving progress.","İlerleme kaybı, telefon değişikliği, hesap/giriş sorunları."],
+ ["T17","Other","Anything that fits none of the above.","Hiçbirine uymayan."]
+]

@@ -1,0 +1,43 @@
+import pandas as pd, numpy as np, json
+df=pd.read_parquet('data/clean_reviews.parquet'); df=df[df.usable]
+end=pd.Timestamp('2026-12-01'); p12=(df.date>=pd.Timestamp('2025-12-01'))&(df.date<end); p90=df.date>=pd.Timestamp('2026-12-17')-pd.Timedelta(days=90)
+def stats(d): return pd.Series({'n':len(d),'avg':d.rating.mean(),'median':d.rating.median(),'neg12':(d.rating<=2).mean(),'pos45':(d.rating>=4).mean()})
+out={}
+print("== Ratings by period x platform")
+for name,mask in [('all',slice(None)),('last12',p12),('last90',p90)]:
+    t=df.loc[mask].groupby('platform').apply(stats); print(name); print(t.round(3))
+print("== Android by language, all vs last12")
+a=df[df.platform=='Android']
+t=pd.concat({'all':a.groupby('segment').apply(stats),'last12':a[p12].groupby('segment').apply(stats)},axis=1); print(t.round(3))
+print("== Star distribution Android all / last12")
+print(pd.concat({'all':a.rating.value_counts(normalize=True).sort_index(),'last12':a[p12].rating.value_counts(normalize=True).sort_index()},axis=1).round(3))
+print("== Yearly Android")
+y=a.groupby(a.date.dt.year).agg(n=('rating','size'),avg=('rating','mean'),neg=('rating',lambda s:(s<=2).mean())); print(y.round(3))
+m=a.groupby('month').agg(n=('rating','size'),avg=('rating','mean'),neg=('rating',lambda s:(s<=2).mean()))
+m.to_csv('data/monthly_android.csv')
+mm=m[m.n>=150].copy(); mm['d_avg']=mm.avg.diff()
+print("== Biggest monthly rating drops (n>=150)"); print(mm.nsmallest(6,'d_avg').round(3))
+print("== Lowest months (n>=150)"); print(mm.nsmallest(6,'avg').round(3))
+print("== Replies")
+r=df.groupby('platform').agg(reply_rate=('has_reply','mean')); print(r.round(3))
+ar=a[a.has_reply]
+print('Android median reply hours all', ar.reply_hours.median(), 'last12', a[p12&a.has_reply].reply_hours.median())
+print('reply rate by rating (Android last12)'); print(a[p12].groupby('rating').has_reply.mean().round(3))
+print('reply rate by year Android'); print(a.groupby(a.date.dt.year).has_reply.mean().round(3))
+rep=df[df.has_reply].reply.str.lower().str.replace(r'\s+',' ',regex=True).str[:70]
+print('distinct reply openings share top10:', rep.value_counts(normalize=True).head(10).sum().round(3)); print(rep.value_counts().head(5))
+print("== Versions (Android, >=300 reviews)")
+v=a.dropna(subset=['version_major']).groupby('version_major').agg(n=('rating','size'),avg=('rating','mean'),first=('date','min'),neg=('rating',lambda s:(s<=2).mean()))
+v=v[v.n>=300].sort_values('first'); v['d_avg']=v.avg.diff(); print('n versions',len(v)); print(v.nsmallest(5,'d_avg').round(3)); print(v.tail(8).round(3))
+print("== Level mentioned")
+L=df.dropna(subset=['level_mentioned']).copy()
+L['stage']=pd.cut(L.level_mentioned,[0,50,250,1000,5000,1e9],labels=['1-50','51-250','251-1000','1001-5000','5001+'])
+print(L.groupby('stage',observed=True).agg(n=('rating','size'),avg=('rating','mean'),neg=('rating',lambda s:(s<=2).mean())).round(3))
+print('stage last 3 years:'); print(L[L.date>='2024-01-01'].groupby('stage',observed=True).agg(n=('rating','size'),avg=('rating','mean')).round(3))
+print("== Teaser keyword (Android EN): tasks/new content")
+en=a[a.segment=='EN'].copy()
+en['tasks']=en.full_text.str.contains(r'\b(?:new|more|no|waiting for|run out of|ran out of)\s+(?:tasks?|goals?|content|areas?|rooms?)\b|\bno tasks?\b|\btasks? (?:left|available)\b',case=False,regex=True)
+en['stars_hoard']=en.full_text.str.contains(r'\b\d{2,4}\s*stars?\b.*\b(?:nothing|no|can\'?t|cannot|waiting)\b|\b(?:nothing|no tasks?)\b.*\b\d{2,4}\s*stars?\b',case=False,regex=True)
+en['hard']=en.full_text.str.contains(r'\b(?:too hard|impossible|too difficult|so hard|very hard|can\'?t pass|stuck on)\b',case=False,regex=True)
+print(en.groupby(en.date.dt.year)[['tasks','stars_hoard','hard']].mean().round(3))
+print(en.groupby(en.date.dt.year).size())
