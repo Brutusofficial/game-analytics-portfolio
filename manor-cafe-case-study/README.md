@@ -1,6 +1,6 @@
 # Manor Cafe: When does winning stop feeling like progress?
 
-**[Read the case study](https://brutusofficial.github.io/game-analytics-portfolio/manor-cafe-case-study/)** · **[Try the Design Studio prototype](https://brutusofficial.github.io/game-analytics-portfolio/manor-cafe-case-study/prototype/)**
+**[Read the case study](https://brutusofficial.github.io/game-analytics-portfolio/manor-cafe-case-study/)** ([Türkçe](https://brutusofficial.github.io/game-analytics-portfolio/manor-cafe-case-study/tr.html)) · **[Try the Design Studio prototype](https://brutusofficial.github.io/game-analytics-portfolio/manor-cafe-case-study/prototype/)**
 
 An independent product case study of *Manor Cafe* (Gamegos). In this match-3 game every won level gives a star, and stars pay for restoring a café. I wanted to find out where that loop stops working, and for which players.
 
@@ -33,8 +33,9 @@ An independent product case study of *Manor Cafe* (Gamegos). In this match-3 gam
 
 | Path | What it is |
 |---|---|
-| `index.html` | The case study page |
-| `prototype/` | Clickable Design Studio prototype (the room art is my own drawing) |
+| `index.html`, `tr.html` | The case study page in English and Turkish |
+| `prototype/` | Clickable Design Studio prototype, English and Turkish (the room art is my own drawing) |
+| `fonts/` | Self-hosted Baloo 2 and Nunito with Turkish characters (SIL Open Font License) |
 | `DECISIONS.md` | Decision log: every method choice and the reason for it |
 | `FEATURE_SPEC.md` | Problem → evidence, prioritisation, feature spec and experiment design |
 | `analysis/clean.py`, `analysis/eda.py` | Cleaning and first look at the 324,556 reviews |
