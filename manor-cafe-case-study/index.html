@@ -2,534 +2,260 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Manor Cafe: When does winning stop feeling like progress?</title>
 <meta name="description" content="Independent product case study of Manor Cafe by Furkan Emircan Öztuna: 324,556 player reviews, a local-LLM labelling test against human labels, a 19-level play log, a feature prototype and an A/B test design.">
+<link rel="alternate" hreflang="en" href="https://brutusofficial.github.io/game-analytics-portfolio/manor-cafe-case-study/">
+<link rel="alternate" hreflang="tr" href="https://brutusofficial.github.io/game-analytics-portfolio/manor-cafe-case-study/tr.html">
+<link rel="preload" href="../assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/base.css">
 <style>
-@font-face{font-family:'Baloo 2';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/baloo-2-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Baloo 2';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/baloo-2-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Baloo 2';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/baloo-2-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Baloo 2';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/baloo-2-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Baloo 2';font-style:normal;font-display:swap;font-weight:800;src:url(fonts/baloo-2-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Baloo 2';font-style:normal;font-display:swap;font-weight:800;src:url(fonts/baloo-2-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Nunito';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/nunito-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Nunito';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/nunito-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Nunito';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/nunito-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Nunito';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/nunito-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Nunito';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/nunito-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Nunito';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Nunito';font-style:normal;font-display:swap;font-weight:800;src:url(fonts/nunito-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Nunito';font-style:normal;font-display:swap;font-weight:800;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-</style>
-<script>document.documentElement.classList.add('js')</script>
-<style>
-/* VOICE: a warm, story-led product write-up. One question, told in chapters, numbers big and sentences short.
-   COLOUR and TYPE: café cream and raspberry pink with a teal accent (the colours of the prototype); Baloo 2 for headings and numbers, Nunito for text. */
-:root{color-scheme:light;--bg:#fff7ef;--bg2:#fdeee4;--card:#fff;--ink:#2b1a26;--ink2:#6e5463;--line:#f0dcd3;--pink:#d6336c;--pink2:#fbd3e0;--teal:#108c8a;--teal2:#d3f0ee;--gold:#b97f00;--gold2:#fff0c2;--deep:#3a1830}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.08;text-wrap:balance}
-h2{font-size:clamp(30px,4.4vw,48px);font-weight:800}
-h3{font-size:22px;font-weight:700}
-p{margin:0 0 14px}
-a{color:var(--pink);font-weight:700}
-.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,18px)}
-.narrow{max-width:720px}
-section{padding:clamp(56px,8vw,96px) 0}
-.eyebrow{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--pink);margin-bottom:12px}
-.lede{font-size:clamp(18px,2vw,21px);color:var(--ink2)}
-.muted{color:var(--ink2)}
-.small{font-size:14px}
-.big{font-family:"Baloo 2",sans-serif;font-weight:800;line-height:1}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.4vw,28px);box-shadow:0 10px 30px rgba(120,40,70,.06)}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-@media(max-width:820px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
-.chapter{font-family:"Baloo 2",sans-serif;font-weight:800;color:var(--pink);font-size:18px}
-.quote{border-left:4px solid var(--pink);padding:6px 0 6px 16px;font-size:19px;font-weight:700;margin:18px 0}
-.quote small{display:block;font-weight:600;color:var(--ink2);font-size:14px}
-.note{background:var(--gold2);border-radius:16px;padding:14px 18px;font-size:15px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
-.tscroll{overflow-x:auto}
-figure{margin:0}
-figcaption{font-size:14px;color:var(--ink2);margin-top:10px}
-.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-.js .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
-svg text{font-family:Nunito,sans-serif}
+:root{--hue:#c92b62;--teal:#108c8a;--soft:#e9b3c5}
+.play{padding:clamp(16px,3vw,34px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3.6vw,44px);align-items:center}
+.play .room{border-radius:22px;overflow:hidden;background:#3b2a3a}
+.play .room svg{width:100%;height:auto}
+.play g.new{animation:drop .55s var(--spring)}
+@keyframes drop{from{transform:translateY(-22px);opacity:0}}
+.stars{display:flex;align-items:center;gap:12px;font-size:clamp(56px,7vw,76px);font-weight:600;letter-spacing:-.05em;line-height:1}
+.stars svg{width:.78em;height:.78em;flex:none}
+.stars.hop svg{animation:hop .45s var(--spring)}
+@keyframes hop{from{transform:scale(.6) rotate(-30deg)}}
+.play h2{font-size:23px;margin-top:18px}.play h2+p{margin-top:6px;color:var(--sub);font-size:16px;min-height:6.2em}
+.play .acts{margin-top:14px}
+@media(max-width:760px){.play{grid-template-columns:1fr}.play h2+p{min-height:4.7em}.stars{font-size:52px}}
+.pics{padding:clamp(14px,2.6vw,30px)}
+.fade{position:relative;aspect-ratio:1400/644;border-radius:20px;overflow:hidden;margin-top:18px;background:#222}
+.fade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:blur(6px);transition:opacity .28s,filter .28s}
+.fade img.on{opacity:1;filter:none}
+.pics p{margin-top:14px;font-size:16px}
+.photo{border-radius:28px;width:100%;height:auto;margin-top:40px}
+.xs{display:flex;gap:16px;margin-top:24px}.xs figure{flex:1;max-width:230px}.xs img{border-radius:20px;width:100%;height:auto}.xs figcaption{margin-top:9px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:34px}.three h4{margin:0;font-size:16px;font-weight:600}.three .plot{margin-top:4px}
+.three .plot .read{min-height:54px}
+@media(max-width:760px){.three{grid-template-columns:1fr;gap:30px}}
+tr.used td{font-weight:600}tr.used td small{font-weight:400}
+td small{display:block;color:var(--sub);font-size:13.5px;letter-spacing:0}
+#proto{display:block;width:100%;border:0;height:900px;margin-top:34px}#proto+p{margin-top:16px}
+.quotes{display:grid;gap:26px;margin-top:30px}
+.plan td:first-child{font-weight:600;width:160px}
+@media(max-width:560px){.plan td:first-child{width:104px}}
 </style>
 </head>
 <body>
+<div class="top"><a class="me" href="../">Furkan Emircan Öztuna</a><a href="prototype/">Prototype</a><a href="tr.html" hreflang="tr" lang="tr">Türkçe</a></div>
 
-<style>
-nav{position:sticky;top:0;z-index:10;background:rgba(255,247,239,.86);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line)}
-nav .in{display:flex;align-items:center;gap:18px;height:54px}
-nav .brand{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:19px;color:var(--ink);text-decoration:none}
-nav .links{margin-left:auto;display:flex;gap:16px;font-size:15px}
-nav .links a{color:var(--ink2);text-decoration:none;font-weight:700}
-nav .links a:hover{color:var(--pink)}
-nav .links a.lang{color:var(--pink);border:2px solid var(--pink);border-radius:8px;padding:0 7px}
-@media(max-width:760px){nav .links .opt{display:none}}
-</style>
-<nav><div class="wrap in">
-  <a class="brand" href="#top">Manor Cafe case study</a>
-  <div class="links">
-    <a class="opt" href="#data">Data</a>
-    <a class="opt" href="#ai">AI labelling</a>
-    <a class="opt" href="#findings">Findings</a>
-    <a class="opt" href="#play">Play log</a>
-    <a href="#feature">Feature</a>
-    <a href="../">Portfolio</a>
-    <a class="lang" href="tr.html" hreflang="tr" lang="tr">TR</a>
+<main class="page">
+<header>
+  <h1>When does winning stop feeling like progress?</h1>
+  <p class="intro">In Manor Cafe every won level gives you a star, and every star restores a piece of an old café. I wanted to know where that promise breaks. So I collected 324,556 player reviews, tested whether a small AI model running on my laptop can read them as well as I can, played the game myself and kept a level-by-level log. The result is one feature, a clickable prototype and a plan to test it.</p>
+  <div class="stage wide play">
+    <div class="room"><svg id="cafe" viewBox="80 4 400 368" role="img" aria-label="A café lounge that is restored piece by piece"></svg></div>
+    <div>
+      <div class="stars" id="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 17.9l-6.3 3.5L7 14.3 1.8 9.3l7.1-.9z" fill="#f5b400" stroke="#f5b400" stroke-width="1.6" stroke-linejoin="round"/></svg><span id="count">0</span></div>
+      <div aria-live="polite"><h2 id="th"></h2><p id="tp"></p></div>
+      <div class="acts"><button class="btn" id="win" type="button">Win a level</button><button class="btn soft" id="again" type="button" hidden>Start over</button></div>
+    </div>
   </div>
-</div></nav>
+  <p class="small wide">A small model of the game’s loop: one win, one star, one repair. The room is my own drawing. December 2026. Independent project, not affiliated with Gamegos; I had no access to internal data.</p>
+</header>
 
-<style>
-.hero{padding:clamp(48px,7vw,88px) 0 40px;background:radial-gradient(60% 60% at 85% 10%,var(--pink2),transparent 70%),radial-gradient(50% 50% at 0% 90%,var(--teal2),transparent 70%)}
-.hero h1{font-size:clamp(42px,7vw,82px);font-weight:800;letter-spacing:-.01em;max-width:14ch}
-.hero h1 em{font-style:normal;color:var(--pink)}
-.hero .lede{max-width:62ch;margin-top:18px}
-.by{margin-top:18px;font-size:15px;color:var(--ink2)}
-.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:34px}
-.stats div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
-.stats .big{font-size:clamp(26px,3vw,36px);color:var(--pink);display:block}
-.stats span{font-size:14px;color:var(--ink2);font-weight:600}
-@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.heroimg{margin-top:34px;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(80,20,50,.18)}
-.heroimg img{display:block;width:100%;height:auto}
-</style>
-<header class="hero" id="top"><div class="wrap">
-  <span class="eyebrow">Product case study · Manor Cafe by Gamegos</span>
-  <h1>When does winning stop feeling like <em>progress?</em></h1>
-  <p class="lede">In Manor Cafe every won level gives you a star, and every star restores a piece of an old café. I wanted to know where that promise breaks. So I collected 324,556 player reviews, tested whether a small AI model running on my laptop can read them as well as I can, played the game myself and kept a level-by-level log. The result is one feature, a clickable prototype and a plan to test it.</p>
-  <p class="by">By <b>Furkan Emircan Öztuna</b> · December 2026 · Independent project, not affiliated with Gamegos. I had no access to internal data.</p>
-  <div class="stats">
-    <div><b class="big">324,556</b><span>reviews collected from 13 stores</span></div>
-    <div><b class="big">7,881</b><span>recent reviews labelled by a local AI</span></div>
-    <div><b class="big">150</b><span>reviews I labelled by hand to test it</span></div>
-    <div><b class="big">19</b><span>levels I played and logged</span></div>
-    <div><b class="big">1</b><span>feature, prototype and A/B test plan</span></div>
-  </div>
-  <figure class="heroimg"><img src="prototype/shot_hub.jpg" alt="Manor Cafe home screen: a restored lounge, garden and kitchen, with event icons on both sides" width="1400" height="644"></figure>
-  <figcaption>The home screen during my play-through (level 22). You restore the café room by room, and you pay for each step with stars from match-3 levels.</figcaption>
-</div></header>
-
-<style>
-.tldr .grid2{margin-top:26px}
-.tldr .card h3{margin-bottom:6px}
-.tldr .card .big{font-size:44px;color:var(--pink);margin-bottom:6px;display:block}
-.answer{margin-top:18px;background:var(--deep);color:#fff;border-radius:22px;padding:clamp(20px,3vw,32px)}
-.answer h3{color:#ffd1e0;font-size:26px;margin-bottom:8px}
-.answer p{margin:0;color:#f5e6ee}
-.answer a{color:#ffd1e0}
-</style>
-<section class="tldr"><div class="wrap">
-  <span class="eyebrow">The short version</span>
+<section id="summary" data-nav="Summary">
   <h2>Four things I found, and what I would build</h2>
-  <div class="grid2">
-    <div class="card reveal"><b class="big">4.6–4.75★</b><h3>Players love the café itself</h3><p class="muted">Decoration, story and graphics are almost never criticised. Fewer than 1 in 100 recent reviews complain about them.</p></div>
-    <div class="card reveal"><b class="big">Level 3,000+</b><h3>The complaint changes with the player’s level</h3><p class="muted">Newer players (up to level 1,000) complain about difficulty. Players past level 3,000 complain about running out of new content (34%) and about stars (19%).</p></div>
-    <div class="card reveal"><b class="big">4.6×</b><h3>Running out of content comes with quitting</h3><p class="muted">Reviews that complain about missing content are 4.6 times as likely to say the player is quitting or thinking about it.</p></div>
-    <div class="card reveal"><b class="big">L9 → L15</b><h3>Early offers are pushy and hard to close</h3><p class="muted">I saw three paid offers within six levels. On two of them the close button was faint and did not react when I tapped it.</p></div>
-  </div>
-  <div class="answer reveal">
-    <h3>My proposal: Design Studio</h3>
-    <p>Players who have finished every story task get a weekly redesign brief for a room they already restored. Every change costs stars, so winning a level means something again while the next episode is being made. It reuses decor the game already has. I would test it on caught-up players with D30 retention as the main metric and revenue as a guardrail. <a href="#feature">See the prototype ↓</a></p>
-  </div>
-</div></section>
+  <ul class="points nums">
+<li><span class="n">4.6–4.75★</span><div><b>Players love the café itself</b><p>Decoration, story and graphics are almost never criticised. Fewer than 1 in 100 recent reviews complain about them.</p></div></li>
+<li><span class="n">Level 3,000+</span><div><b>The complaint changes with the player’s level</b><p>Newer players (up to level 1,000) complain about difficulty. Players past level 3,000 complain about running out of new content (34%) and about stars (19%).</p></div></li>
+<li><span class="n">4.6×</span><div><b>Running out of content comes with quitting</b><p>Reviews that complain about missing content are 4.6 times as likely to say the player is quitting or thinking about it.</p></div></li>
+<li><span class="n">Level 9–15</span><div><b>Early offers are pushy and hard to close</b><p>I saw three paid offers within six levels. On two of them the close button was faint and did not react when I tapped it.</p></div></li>
+  </ul>
+  <h3 class="gap2">My proposal: Design Studio</h3>
+  <p style="margin-top:8px">Players who have finished every story task get a weekly redesign brief for a room they already restored. Every change costs stars, so winning a level means something again while the next episode is being made. It reuses decor the game already has. I would test it on caught-up players with D30 retention as the main metric and revenue as a guardrail.</p>
+  <div class="acts gap"><a class="btn plain" href="#feature">Try the prototype</a></div>
+</section>
 
-<style>
-.loop{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:26px 0 8px}
-.loop .step{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:800}
-.loop .step.hot{border-color:var(--pink);color:var(--pink)}
-.loop .arr{color:var(--pink);font-weight:800;font-size:22px}
-.break{display:flex;gap:14px;align-items:flex-start;margin-top:18px}
-.break .ico{flex:none;width:44px;height:44px;border-radius:12px;background:var(--pink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px}
-</style>
-<section style="background:var(--bg2)"><div class="wrap narrow">
-  <span class="chapter">Chapter 1</span>
+<section id="loop" data-nav="The loop">
   <h2>The loop, and the question</h2>
-  <p class="lede" style="margin-top:14px">Manor Cafe’s core loop is simple, and it works well:</p>
-  <div class="loop reveal" aria-label="Core loop">
-    <span class="step">Win a level</span><span class="arr">→</span>
-    <span class="step">Get a star</span><span class="arr">→</span>
-    <span class="step hot">Spend it on a task</span><span class="arr">→</span>
-    <span class="step">The café changes</span><span class="arr">→</span>
-    <span class="step">The story moves on</span><span class="arr">↺</span>
-  </div>
+  <p>Manor Cafe’s core loop is simple, and it works well: you win a level, get a star, spend it on a task, the café changes and the story moves on.</p>
   <p>The puzzle is the work, and the café is the reward. But the loop only works while there is a task to spend the star on. When a player has finished every task, the game says “coming soon”, and new stars just pile up.</p>
-  <div class="break reveal"><span class="ico">?</span><p style="margin:0"><b>So my research question was: when does winning stop feeling like progress?</b> And for which players? I looked at it from three sides: what players write, how the game feels when you play it, and what a product team could change.</p></div>
-</div></section>
+  <p><b>So my research question was: when does winning stop feeling like progress?</b> And for which players? I looked at it from three sides: what players write, how the game feels when you play it, and what a product team could change.</p>
+  <img class="photo wide" src="prototype/shot_hub.jpg" alt="Manor Cafe home screen: a restored lounge, garden and kitchen, with event icons on both sides" width="1400" height="644" loading="lazy">
+  <p class="small wide" style="margin-top:14px">The home screen during my play-through (level 22). You restore the café room by room, and you pay for each step with stars from match-3 levels.</p>
+</section>
 
-<section id="data"><div class="wrap">
-  <span class="chapter">Chapter 2</span>
+<section id="data" data-nav="Data">
   <h2>324,556 reviews, from 13 stores</h2>
-  <div class="grid2" style="margin-top:24px;align-items:start">
-    <div>
-      <p>I collected every public review I could reach: Google Play in 7 languages and the App Store in 6 countries. The scraping ran on my own Mac with <code>google-play-scraper</code> and Apple’s public reviews feed. Then I cleaned the data with pandas: I removed copy-paste spam, marked very short reviews, pulled out level numbers (“I’m on level 3,412”) and matched reviews to game versions.</p>
-      <div class="tscroll"><table>
-        <tr><th>Google Play</th><th>Reviews</th><th>App Store</th><th>Reviews</th></tr>
-        <tr><td>English</td><td>117,225</td><td>United States</td><td>2,488</td></tr>
-        <tr><td>Portuguese</td><td>74,386</td><td>United Kingdom</td><td>557</td></tr>
-        <tr><td>Spanish</td><td>59,229</td><td>Türkiye</td><td>346</td></tr>
-        <tr><td>Turkish</td><td>21,874</td><td>Germany</td><td>286</td></tr>
-        <tr><td>French</td><td>21,781</td><td>Canada</td><td>249</td></tr>
-        <tr><td>German</td><td>18,552</td><td>Australia</td><td>106</td></tr>
-        <tr><td>Italian</td><td>7,477</td><td></td><td></td></tr>
-      </table></div>
-    </div>
-    <figure class="card reveal">
-      <h3>Google Play reviews per year</h3>
-      <div id="ch-years"></div>
-      <figcaption>Review volume peaked in 2020. 2026 runs to 16 December. Android ratings average 4.53★ and iOS 4.23★.</figcaption>
-    </figure>
-  </div>
-  <div class="grid2" style="margin-top:18px">
-    <div class="card reveal"><h3>Why I focused on 2023 onwards</h3><p class="muted" style="margin:6px 0 0">I care about the game as it is today, not in 2019. And labelling all 324,556 reviews on a laptop would take about a week. So the main analysis uses every usable English and Turkish review since 1 January 2023: <b>7,881 reviews</b>, about 2.7 hours on my MacBook.</p></div>
-    <div class="card reveal"><h3>A side finding about developer replies</h3><p class="muted" style="margin:6px 0 0">The developer replied to 68% of reviews in 2019 and to 10% in 2026. Replies now go almost only to angry ones: 90% of 1★ reviews in the last 12 months got an answer. But 77% of all replies use a few templates, and one sentence appears 49,555 times. The median reply time grew from 20 to 44 hours.</p></div>
-  </div>
-</div></section>
+  <p>I collected every public review I could reach: Google Play in 7 languages and the App Store in 6 countries. The scraping ran on my own Mac with <code>google-play-scraper</code> and Apple’s public reviews feed. Then I cleaned the data with pandas: I removed copy-paste spam, marked very short reviews, pulled out level numbers (“I’m on level 3,412”) and matched reviews to game versions.</p>
+  <div class="wide" id="ch-years"></div>
+  <p class="small wide">Review volume peaked in 2020. 2026 runs to 16 December. Android ratings average 4.53★ and iOS 4.23★.</p>
+  <div class="tbl "><table><tr><th>Google Play</th><th>Reviews</th><th>App Store</th><th>Reviews</th></tr> <tr><td>English</td><td>117,225</td><td>United States</td><td>2,488</td></tr> <tr><td>Portuguese</td><td>74,386</td><td>United Kingdom</td><td>557</td></tr> <tr><td>Spanish</td><td>59,229</td><td>Türkiye</td><td>346</td></tr> <tr><td>Turkish</td><td>21,874</td><td>Germany</td><td>286</td></tr> <tr><td>French</td><td>21,781</td><td>Canada</td><td>249</td></tr> <tr><td>German</td><td>18,552</td><td>Australia</td><td>106</td></tr> <tr><td>Italian</td><td>7,477</td><td></td><td></td></tr></table></div>
+  <h3 class="gap2">Why I focused on 2023 onwards</h3><p style="margin-top:8px">I care about the game as it is today, not in 2019. And labelling all 324,556 reviews on a laptop would take about a week. So the main analysis uses every usable English and Turkish review since 1 January 2023: <b>7,881 reviews</b>, about 2.7 hours on my MacBook.</p>
+  <h3 class="gap2">A side finding about developer replies</h3><p style="margin-top:8px">The developer replied to 68% of reviews in 2019 and to 10% in 2026. Replies now go almost only to angry ones: 90% of 1★ reviews in the last 12 months got an answer. But 77% of all replies use a few templates, and one sentence appears 49,555 times. The median reply time grew from 20 to 44 hours.</p>
+</section>
 
-<style>
-.ai{background:var(--deep);color:#fff}
-.ai h2,.ai h3{color:#fff}
-.ai .muted,.ai p{color:#f0dfe8}
-.ai .chapter{color:#ff9fbf}
-.ai .card{background:#4a2140;border-color:#5e2c52;box-shadow:none}
-.ai table th{color:#e5c3d4}
-.ai table td,.ai table th{border-color:#5e2c52}
-.ai code{color:#ffd1e0}
-.bar{position:relative;height:10px;border-radius:99px;background:#5e2c52;margin-top:4px;min-width:90px}
-.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#ff7aa6}
-.bar.t i{background:#5fd6d2}
-tr.me td{background:rgba(255,255,255,.05)}
-.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
-@media(max-width:820px){.steps3{grid-template-columns:minmax(0,1fr)}}
-.steps3 .card b.big{font-size:32px;color:#ff9fbf;display:block;margin-bottom:4px}
-</style>
-<section class="ai" id="ai"><div class="wrap">
-  <span class="chapter">Chapter 3</span>
+<section id="ai" data-nav="Testing the AI">
   <h2>Can a small AI on my laptop read reviews as well as I can?</h2>
-  <p class="lede" style="margin-top:14px;max-width:62ch;color:#f0dfe8">7,881 reviews are too many to read by hand, so I wanted an AI model to label them. But I did not want to just trust it. So I built a fair test first.</p>
-  <div class="steps3">
-    <div class="card reveal"><b class="big">17 topics</b><p style="margin:0">I wrote a list of topics (difficulty, star economy, missing content, offers, bugs, decoration…) plus one extra question: does the player say they are quitting?</p></div>
-    <div class="card reveal"><b class="big">150 reviews</b><p style="margin:0">I labelled 150 reviews myself (100 English, 50 Turkish). These are the answer key. Before I started, Claude’s labels for the same reviews were saved and locked with a SHA-256 hash, so nobody could adjust them later.</p></div>
-    <div class="card reveal"><b class="big">3 models</b><p style="margin:0">I compared Claude (a large cloud model) with two open models that run offline on my MacBook: Qwen 3.5 9B, and a 2B version that I quantized myself to 4 bits (Q4_K_M).</p></div>
-  </div>
-  <div class="card reveal tscroll">
-    <table>
-      <tr><th>Labeller</th><th>Topic accuracy (F1)</th><th>English</th><th>Turkish</th><th>Spots quitting (κ)</th><th>Time per review</th></tr>
-      <tr><td><b>Claude</b><br><span class="small muted">cloud, reference</span></td><td>0.90<div class="bar"><i style="width:90%"></i></div></td><td>0.89</td><td>0.92</td><td>0.93<div class="bar t"><i style="width:93%"></i></div></td><td>–</td></tr>
-      <tr><td><b>Qwen 3.5 9B</b><br><span class="small muted">first prompt</span></td><td>0.82<div class="bar"><i style="width:82%"></i></div></td><td>0.84</td><td>0.78</td><td>0.18<div class="bar t"><i style="width:18%"></i></div></td><td>1.8 s</td></tr>
-      <tr class="me"><td><b>Qwen 3.5 9B</b><br><span class="small muted">improved prompt (used)</span></td><td>0.83<div class="bar"><i style="width:83%"></i></div></td><td>0.86</td><td>0.76</td><td>0.61<div class="bar t"><i style="width:61%"></i></div></td><td>1.2 s</td></tr>
-      <tr><td><b>Qwen 3.5 2B, my Q4 build</b></td><td>0.58<div class="bar"><i style="width:58%"></i></div></td><td>0.63</td><td>0.49</td><td>0.21<div class="bar t"><i style="width:21%"></i></div></td><td>0.9 s</td></tr>
-      <tr><td><b>Simple word rule</b><br><span class="small muted">quitting only, EN + TR</span></td><td>–</td><td>–</td><td>–</td><td>0.62<div class="bar t"><i style="width:62%"></i></div></td><td>instant</td></tr>
-    </table>
-    <p class="small" style="margin:12px 0 0">F1 = how well the topics match mine (1.0 = perfect). κ (Cohen’s kappa) = agreement beyond chance. As a sanity check, my own labels and Claude’s agreed at κ 0.81 on topics and 0.91 on quitting in an earlier blind round of 30 reviews.</p>
-  </div>
-  <div class="grid2" style="margin-top:18px">
-    <div class="card reveal"><h3>What went wrong, and how I fixed it</h3><p style="margin:6px 0 0">The 9B model was good at topics but terrible at quitting: it treated almost every complaint as “I’m leaving” (κ 0.18). I rewrote the prompt with clearer rules and 8 worked examples, tuned only on a separate set of 120 reviews, and then checked the 150-review test set once. Quitting rose to κ 0.61. I also wrote a transparent English/Turkish word rule (κ 0.62) and count a review as “quitting” if either one flags it.</p></div>
-    <div class="card reveal"><h3>Why the 9B model, not the cloud model</h3><p style="margin:6px 0 0">Claude was more accurate, but the 9B model is good enough for what I need: topic shares across thousands of reviews, not a verdict on one review. It runs free and offline, anyone can re-run it, and no data leaves the laptop. The 2B model was twice as fast but too weak, especially in Turkish (0.49). Turkish is the 9B model’s weak spot too, so I flag Turkish numbers as less certain.</p></div>
-  </div>
-  <p class="small" style="margin-top:18px">Every choice is written down in the <a href="https://github.com/Brutusofficial/game-analytics-portfolio/blob/main/manor-cafe-case-study/DECISIONS.md" style="color:#ffd1e0">decision log</a>. A next step I would like to try: TÜBİTAK’s new Turkish-first BİLGE models for the Turkish reviews.</p>
-</div></section>
+  <p>7,881 reviews are too many to read by hand, so I wanted an AI model to label them. But I did not want to just trust it. So I built a fair test first.</p>
+  <ul class="points nums">
+    <li><span class="n">17 topics</span><p>I wrote a list of topics (difficulty, star economy, missing content, offers, bugs, decoration…) plus one extra question: does the player say they are quitting?</p></li><li><span class="n">150 reviews</span><p>I labelled 150 reviews myself (100 English, 50 Turkish). These are the answer key. Before I started, Claude’s labels for the same reviews were saved and locked with a SHA-256 hash, so nobody could adjust them later.</p></li><li><span class="n">3 models</span><p>I compared Claude (a large cloud model) with two open models that run offline on my MacBook: Qwen 3.5 9B, and a 2B version that I quantized myself to 4 bits (Q4_K_M).</p></li>
+  </ul>
+  <div class="wide"><div class="tbl many"><table><tr><th>Labeller</th><th>Topic accuracy (F1)</th><th>English</th><th>Turkish</th><th>Spots quitting (κ)</th><th>Time per review</th></tr> <tr><td><b>Claude</b><small>cloud, reference</small></td><td>0.90</td><td>0.89</td><td>0.92</td><td>0.93</td><td>–</td></tr> <tr><td><b>Qwen 3.5 9B</b><small>first prompt</small></td><td>0.82</td><td>0.84</td><td>0.78</td><td>0.18</td><td>1.8 s</td></tr> <tr class="used"><td><b>Qwen 3.5 9B</b><small>improved prompt (used)</small></td><td>0.83</td><td>0.86</td><td>0.76</td><td>0.61</td><td>1.2 s</td></tr> <tr><td><b>Qwen 3.5 2B, my Q4 build</b></td><td>0.58</td><td>0.63</td><td>0.49</td><td>0.21</td><td>0.9 s</td></tr> <tr><td><b>Simple word rule</b><small>quitting only, EN + TR</small></td><td>–</td><td>–</td><td>–</td><td>0.62</td><td>instant</td></tr></table></div></div>
+  <p class="small wide" style="margin-top:14px">F1 = how well the topics match mine (1.0 = perfect). κ (Cohen’s kappa) = agreement beyond chance. As a sanity check, my own labels and Claude’s agreed at κ 0.81 on topics and 0.91 on quitting in an earlier blind round of 30 reviews.</p>
+  <h3 class="gap2">What went wrong, and how I fixed it</h3><p style="margin-top:8px">The 9B model was good at topics but terrible at quitting: it treated almost every complaint as “I’m leaving” (κ 0.18). I rewrote the prompt with clearer rules and 8 worked examples, tuned only on a separate set of 120 reviews, and then checked the 150-review test set once. Quitting rose to κ 0.61. I also wrote a transparent English/Turkish word rule (κ 0.62) and count a review as “quitting” if either one flags it.</p>
+  <h3 class="gap2">Why the 9B model, not the cloud model</h3><p style="margin-top:8px">Claude was more accurate, but the 9B model is good enough for what I need: topic shares across thousands of reviews, not a verdict on one review. It runs free and offline, anyone can re-run it, and no data leaves the laptop. The 2B model was twice as fast but too weak, especially in Turkish (0.49). Turkish is the 9B model’s weak spot too, so I flag Turkish numbers as less certain.</p>
+  <p>Every choice is written down in the <a href="https://github.com/Brutusofficial/game-analytics-portfolio/blob/main/manor-cafe-case-study/DECISIONS.md">decision log</a>. A next step I would like to try: TÜBİTAK’s new Turkish-first BİLGE models for the Turkish reviews.</p>
+</section>
 
-<style>
-.ch{width:100%;overflow:visible}
-.ch .lbl{font-size:14px;fill:var(--ink)}
-.ch .val{font-size:13.5px;fill:var(--ink2);font-weight:700}
-.ch .ax{font-size:13px;fill:var(--ink2)}
-.ch rect.b{fill:var(--pink)}
-.ch rect.b.soft{fill:#e8a5bd}
-.ch rect.b.teal{fill:var(--teal)}
-.ch rect.b:hover,.ch rect.hit:hover+rect{opacity:.8}
-.ch line.grid{stroke:var(--line)}
-.multiples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
-@media(max-width:820px){.multiples{grid-template-columns:minmax(0,1fr)}}
-.multiples h3{font-size:18px}
-.legendline{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--ink2);margin-top:6px}
-.legendline i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-</style>
-<section id="findings"><div class="wrap">
-  <span class="chapter">Chapter 4</span>
+<section id="findings" data-nav="What players say">
   <h2>What players actually say</h2>
-  <p class="lede" style="max-width:62ch;margin-top:14px">All numbers below come from the 7,881 English and Turkish reviews since 2023, labelled by the 9B model. They are shares of <i>written reviews</i>, not of all players.</p>
+  <p>All numbers below come from the 7,881 English and Turkish reviews since 2023, labelled by the 9B model. They are shares of <i>written reviews</i>, not of all players.</p>
+  <h3 class="gap2">Share of reviews that complain about each topic</h3>
+  <div id="ch-topics" style="margin-top:14px"></div>
+  <p class="small gap"><span style="color:var(--teal);font-weight:600">Teal</span> = topics players love (average rating 4.6–4.75★, almost no complaints).</p>
+  <h3 class="gap2">Players complain about the puzzle and the pace, not the café</h3>
+  <p style="margin-top:8px">Difficulty leads, followed by bugs and crashes, then missing content and the star economy. At the other end, decoration, story and graphics almost never get a complaint, and their reviews average 4.6–4.75 stars.</p>
+  <p>That matters for the solution: the café is the part players trust. If something has to fill the gap between episodes, it should be built on decorating.</p>
+  <p><b>English vs Turkish.</b> Turkish reviews complain about difficulty about twice as often (10.6% vs 5.0%) and about stars more than three times as often (7.6% vs 2.1%). The model is weaker in Turkish, so I treat this as a lead to check, not a fact.</p>
 
-  <div class="grid2" style="margin-top:26px;align-items:start">
-    <figure class="card reveal">
-      <h3>Share of reviews that complain about each topic</h3>
-      <div id="ch-topics"></div>
-      <figcaption><span style="color:var(--teal);font-weight:800">Teal</span> = topics players love (average rating 4.6–4.75★, almost no complaints).</figcaption>
-    </figure>
-    <div>
-      <h3 style="font-size:28px">Players complain about the puzzle and the pace, not the café</h3>
-      <p style="margin-top:10px">Difficulty leads, followed by bugs and crashes, then missing content and the star economy. At the other end, decoration, story and graphics almost never get a complaint, and their reviews average 4.6–4.75 stars.</p>
-      <p>That matters for the solution: the café is the part players trust. If something has to fill the gap between episodes, it should be built on decorating.</p>
-      <div class="note"><b>English vs Turkish.</b> Turkish reviews complain about difficulty about twice as often (10.6% vs 5.0%) and about stars more than three times as often (7.6% vs 2.1%). The model is weaker in Turkish, so I treat this as a lead to check, not a fact.</div>
-    </div>
+  <h3 class="gap2">The complaint changes with the player’s level</h3>
+  <p style="margin-top:8px">Only reviews that mention a level number (n = 215). Each bar shows the share of reviews in that level group that complain about the topic.</p>
+  <div class="three wide">
+    <div><h4>Difficulty</h4><div id="ch-diff"></div></div>
+    <div><h4>Missing content</h4><div id="ch-cont"></div></div>
+    <div><h4>Star economy</h4><div id="ch-star"></div></div>
   </div>
+  <p class="gap">For newer players the wall is difficulty: about 35% of their reviews complain about it. Past level 3,000 the picture flips. Difficulty drops to 16%, and <b>34% complain that there is nothing new to do</b> (95% CI 24–47%). Another 19% complain about stars. These are the most loyal players, and they are running out of reasons to win.</p>
+  <div class="quotes"><blockquote>“Tasks say coming soon, but when?”<small>Player review</small></blockquote><blockquote>“I have around 1,500 stars accumulated.”<small>Player review</small></blockquote></div>
+  <p class="gap">I read the star and content complaints one by one. 20% of them describe waiting for new tasks. Another 10% say each task costs too many stars (“now 12–17 stars for each thing, when it was 7–10”). So for veterans, stars are either useless (nothing to buy) or too expensive (mid-game prices).</p>
 
-  <div class="card reveal" style="margin-top:22px">
-    <h3>The complaint changes with the player’s level</h3>
-    <p class="muted" style="margin:6px 0 0">Only reviews that mention a level number (n = 215). Each bar shows the share of reviews in that level group that complain about the topic.</p>
-    <div class="multiples">
-      <div><h3>Difficulty</h3><div id="ch-st-diff"></div></div>
-      <div><h3>Missing content</h3><div id="ch-st-cont"></div></div>
-      <div><h3>Star economy</h3><div id="ch-st-star"></div></div>
-    </div>
-    <p style="margin:14px 0 0">For newer players the wall is difficulty: about 35% of their reviews complain about it. Past level 3,000 the picture flips. Difficulty drops to 16%, and <b>34% complain that there is nothing new to do</b> (95% CI 24–47%). Another 19% complain about stars. These are the most loyal players, and they are running out of reasons to win.</p>
-  </div>
+  <h3 class="gap2">How much more often reviews mention quitting</h3>
+  <div id="ch-lift" style="margin-top:14px"></div>
+  <p class="small gap">On average, 3.35% of reviews mention quitting. A bar of 4.6× means reviews with that complaint mention quitting 4.6 times as often. This shows what goes together, not what causes what.</p>
+  <p class="gap">Offers and pricing are the strongest quitting signal (9.5×), followed by general boredom, lost progress and bugs. Missing content (4.6×) sits next to difficulty. It is not the loudest complaint in total, but it hits the players a game can least afford to lose.</p>
+</section>
 
-  <div class="grid2" style="margin-top:22px;align-items:start">
-    <div>
-      <div class="quote">“Tasks say coming soon, but when?”<small>Player review</small></div>
-      <div class="quote">“I have around 1,500 stars accumulated.”<small>Player review</small></div>
-      <p>I read the star and content complaints one by one. 20% of them describe waiting for new tasks. Another 10% say each task costs too many stars (“now 12–17 stars for each thing, when it was 7–10”). So for veterans, stars are either useless (nothing to buy) or too expensive (mid-game prices).</p>
-    </div>
-    <figure class="card reveal">
-      <h3>How much more often reviews mention quitting</h3>
-      <div id="ch-lift"></div>
-      <figcaption>On average, 3.35% of reviews mention quitting. A bar of 4.6× means reviews with that complaint mention quitting 4.6 times as often. This shows what goes together, not what causes what.</figcaption>
-    </figure>
-  </div>
-  <p class="narrow" style="margin-top:14px">Offers and pricing are the strongest quitting signal (9.5×), followed by general boredom, lost progress and bugs. Missing content (4.6×) sits next to difficulty. It is not the loudest complaint in total, but it hits the players a game can least afford to lose.</p>
-</div></section>
-
-<style>
-.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
-@media(max-width:820px){.offers{grid-template-columns:minmax(0,1fr)}}
-.offers figure{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.offers img{display:block;width:100%;height:auto}
-.offers figcaption{padding:10px 14px 14px;margin:0;color:var(--ink)}
-.offers figcaption b{color:var(--pink)}
-.xcmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:460px}
-.xcmp img{display:block;width:100%;height:auto;border-radius:14px}
-.xcmp span{display:block;font-size:13px;color:var(--ink2);margin-top:6px;font-weight:700}
-</style>
-<section id="play" style="background:var(--bg2)"><div class="wrap">
-  <span class="chapter">Chapter 5</span>
+<section id="play" data-nav="Play log">
   <h2>Then I played it myself</h2>
-  <p class="lede" style="max-width:62ch;margin-top:14px">Reviews tell you what hurts. Playing tells you how it feels. I started a fresh game on an iPhone 16 Pro (latest iOS, game version 1.255.10) and logged every level: tries, moves left, stars, offers and what I thought.</p>
-
-  <div class="grid2" style="margin-top:24px;align-items:start">
-    <figure class="card reveal">
-      <h3>Moves left when I won each level</h3>
-      <div id="ch-moves"></div>
-      <figcaption>Levels 1–19, all won on the first try. Pink markers show where a paid offer appeared.</figcaption>
-    </figure>
-    <div>
-      <p><b>The start is smooth and generous.</b> I won all 19 levels on the first try. The margin shrinks fast though: from 32 moves left on level 1 to just 1 move left on level 17.</p>
-      <p><b>The early loop is tight, in a good way.</b> I got about one star per level and spent it right away on the next task. After 12 levels I had 2 stars left. There is always something waiting. Compare that with the veteran sitting on 1,500 stars.</p>
-      <p><b>Monetization starts early.</b> The first paid offer came at level 9, while the levels still felt like a tutorial. Then two more came by level 15.</p>
-    </div>
+  <p>Reviews tell you what hurts. Playing tells you how it feels. I started a fresh game on an iPhone 16 Pro (latest iOS, game version 1.255.10) and logged every level: tries, moves left, stars, offers and what I thought.</p>
+  <div class="wide" id="ch-moves"></div>
+  <p class="small wide">Levels 1–19, all won on the first try. Red markers show where a paid offer appeared.</p>
+  <p class="gap"><b>The start is smooth and generous.</b> I won all 19 levels on the first try. The margin shrinks fast though: from 32 moves left on level 1 to just 1 move left on level 17.</p>
+  <p><b>The early loop is tight, in a good way.</b> I got about one star per level and spent it right away on the next task. After 12 levels I had 2 stars left. There is always something waiting. Compare that with the veteran sitting on 1,500 stars.</p>
+  <p><b>Monetization starts early.</b> The first paid offer came at level 9, while the levels still felt like a tutorial. Then two more came by level 15.</p>
+  <div class="stage wide pics">
+    <div class="seg" id="offers" role="group" aria-label="Paid offers"><button type="button" data-v="0" aria-pressed="true">Level 9</button><button type="button" data-v="1">Level 12</button><button type="button" data-v="2">Level 15</button></div>
+    <div class="fade" id="oimg"><img class="on" src="img/offer_l09.jpg" alt="Lakeside Special offer pop-up, 90% off, ₺59.99, 24 hours" width="1400" height="644" loading="lazy"><img class="" src="img/offer_l12.jpg" alt="Happy Deal offer pop-up, 60% off, ₺199.99" width="1400" height="644" loading="lazy"><img class="" src="img/offer_l15.jpg" alt="Snowy Pass season pass screen, 50% off, ₺299.99, 3 days" width="1400" height="644" loading="lazy"></div>
+    <p id="ocap" aria-live="polite"></p>
   </div>
+  <h3 class="gap2">The close button problem</h3>
+  <p style="margin-top:8px">On the two “special deal” pop-ups the X is small, pale blue on a blue frame, and sits on the corner of the frame. When I tapped it, nothing happened. To get out of the level 9 offer I had to open the payment sheet and cancel. At level 12 even that did not work, and I had to restart the app. My first session ended there. The season pass at level 15 has a big red X that works fine.</p>
+  <div class="xs"><figure><img src="img/x_l09.jpg" alt="Close up of the faint blue X on the level 9 offer" width="280" height="280" loading="lazy"><figcaption class="small">Level 9 offer: faint, did not respond</figcaption></figure><figure><img src="img/x_l15.jpg" alt="Close up of the large red X on the level 15 pass" width="280" height="280" loading="lazy"><figcaption class="small">Level 15 pass: clear and works</figcaption></figure></div>
+  <p class="small gap">Seen on one device only. I would confirm it with a screen recording before calling it a bug.</p>
+</section>
 
-  <div class="offers">
-    <figure class="reveal"><img src="img/offer_l09.jpg" alt="Lakeside Special offer pop-up, 90% off, ₺59.99, 24 hours" loading="lazy" width="1400" height="644"><figcaption><b>Level 9</b> · Lakeside Special · ₺59.99 · “90% off” · 24 hours</figcaption></figure>
-    <figure class="reveal"><img src="img/offer_l12.jpg" alt="Happy Deal offer pop-up, 60% off, ₺199.99" loading="lazy" width="1400" height="644"><figcaption><b>Level 12</b> · Happy Deal · ₺199.99 · “60% off”</figcaption></figure>
-    <figure class="reveal"><img src="img/offer_l15.jpg" alt="Snowy Pass season pass screen, 50% off, ₺299.99, 3 days" loading="lazy" width="1400" height="644"><figcaption><b>Level 15</b> · Snowy Pass · ₺299.99 · “50% off” · 3 days</figcaption></figure>
-  </div>
-
-  <div class="card reveal" style="margin-top:22px">
-    <div class="grid2" style="align-items:center">
-      <div>
-        <h3>The close button problem</h3>
-        <p style="margin-top:8px">On the two “special deal” pop-ups the X is small, pale blue on a blue frame, and sits on the corner of the frame. When I tapped it, nothing happened. To get out of the level 9 offer I had to open the payment sheet and cancel. At level 12 even that did not work, and I had to restart the app. My first session ended there. The season pass at level 15 has a big red X that works fine.</p>
-        <p class="small muted" style="margin:0">Seen on one device only. I would confirm it with a screen recording before calling it a bug.</p>
-      </div>
-      <div class="xcmp">
-        <div><img src="img/x_l09.jpg" alt="Close up of the faint blue X on the level 9 offer" loading="lazy" width="280" height="280"><span>Level 9 offer: faint, did not respond</span></div>
-        <div><img src="img/x_l15.jpg" alt="Close up of the large red X on the level 15 pass" loading="lazy" width="280" height="280"><span>Level 15 pass: clear and works</span></div>
-      </div>
-    </div>
-  </div>
-</div></section>
-
-<style>
-.prio td:first-child{font-family:"Baloo 2",sans-serif;font-weight:800;color:var(--pink);font-size:20px}
-.proto{margin-top:22px;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px rgba(80,20,50,.14);background:#fff}
-.proto iframe{display:block;width:100%;height:1500px;border:0}
-.protobar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:var(--deep);color:#fff;font-weight:700;font-size:14px}
-.protobar a{color:#ffd1e0}
-.feat li{margin-bottom:8px}
-</style>
-<section id="feature"><div class="wrap">
-  <span class="chapter">Chapter 6</span>
+<section id="feature" data-nav="What I would build">
   <h2>What I would build first</h2>
-  <p class="lede" style="max-width:62ch;margin-top:14px">I had no real player or revenue data, so I did not invent RICE scores. I ranked the options by how much they hurt, how much work they need, and how sure I am.</p>
-  <div class="card reveal tscroll prio" style="margin-top:22px">
-    <table>
-      <tr><th></th><th>Problem</th><th>Idea</th><th>Effort</th><th>Why this order</th></tr>
-      <tr><td>P1</td><td>Stars lose their meaning once the content runs out</td><td><b>Design Studio</b> (below)</td><td>Medium</td><td>Strongest signal from the most loyal players, and it does not wait for a new episode</td></tr>
-      <tr><td>P2</td><td>Offer pop-ups are hard to close</td><td>Give every offer the clear red X that the season pass has</td><td>Very low</td><td>A quick fix for trust and first-session drop-off</td></tr>
-      <tr><td>P3</td><td>Mid-game tasks cost too many stars</td><td>A bonus star for winning hard levels</td><td>Low</td><td>It clashes with P1: more stars means players run out of content even faster. Test it after P1</td></tr>
-      <tr><td style="font-size:15px">Later</td><td>Long-term content</td><td>A new venue, for example buying the rival’s shop and opening a burger place</td><td>High</td><td>The best long-term answer, but it is exactly the slow content work players are already waiting for</td></tr>
-    </table>
-  </div>
+  <p>I had no real player or revenue data, so I did not invent RICE scores. I ranked the options by how much they hurt, how much work they need, and how sure I am.</p>
+  <div class="wide"><div class="tbl many"><table><tr><th></th><th>Problem</th><th>Idea</th><th>Effort</th><th>Why this order</th></tr> <tr><td>P1</td><td>Stars lose their meaning once the content runs out</td><td><b>Design Studio</b> (below)</td><td>Medium</td><td>Strongest signal from the most loyal players, and it does not wait for a new episode</td></tr> <tr><td>P2</td><td>Offer pop-ups are hard to close</td><td>Give every offer the clear red X that the season pass has</td><td>Very low</td><td>A quick fix for trust and first-session drop-off</td></tr> <tr><td>P3</td><td>Mid-game tasks cost too many stars</td><td>A bonus star for winning hard levels</td><td>Low</td><td>It clashes with P1: more stars means players run out of content even faster. Test it after P1</td></tr> <tr><td>Later</td><td>Long-term content</td><td>A new venue, for example buying the rival’s shop and opening a burger place</td><td>High</td><td>The best long-term answer, but it is exactly the slow content work players are already waiting for</td></tr></table></div></div>
+  <h3 class="gap2">Design Studio</h3>
+  <p style="margin-top:8px">As a player who has finished every task and keeps earning stars, I want something meaningful to spend them on, so that winning still moves me forward while I wait for the next episode.</p>
+  <ul class="plainlist"><li>It only appears when a player has no open story task.</li><li>Each week there is a themed brief, for example “Winter Café”, for one room the player already finished.</li><li>The player redesigns the room with decor variants the game already has. Every change costs 1–3 stars.</li><li>Finishing the brief gives coins and a badge, and the design goes into a gallery.</li><li>It is cheap to make: no new map, story or art set.</li></ul>
+  <iframe class="wide" id="proto" src="prototype/?embed" title="Design Studio clickable prototype"></iframe>
+  <p class="small wide">The room is my own drawing, in the spirit of the game. The last part of the prototype shows where the button would sit on the real home screen (my screenshot, my mock-up button).</p>
+  <h3 class="gap2">Risks I would watch</h3>
+  <p style="margin-top:8px">Players may see it as filler rather than real content. If changes are too cheap, stars could feel worth even less. Coin rewards could eat into coin purchases, which is why revenue is a guardrail. And weekly briefs need a little live-ops work.</p>
+</section>
 
-  <div class="grid2" style="margin-top:28px;align-items:start">
-    <div>
-      <h3 style="font-size:30px">Design Studio</h3>
-      <p class="quote" style="font-size:17px">As a player who has finished every task and keeps earning stars, I want something meaningful to spend them on, so that winning still moves me forward while I wait for the next episode.</p>
-    </div>
-    <ul class="feat">
-      <li>It only appears when a player has no open story task.</li>
-      <li>Each week there is a themed brief, for example “Winter Café”, for one room the player already finished.</li>
-      <li>The player redesigns the room with decor variants the game already has. Every change costs 1–3 stars.</li>
-      <li>Finishing the brief gives coins and a badge, and the design goes into a gallery.</li>
-      <li>It is cheap to make: no new map, story or art set.</li>
-    </ul>
-  </div>
-
-  <div class="proto reveal">
-    <div class="protobar"><span>Clickable prototype · tap anything in the room</span><a href="prototype/">Open full screen ↗</a></div>
-    <iframe id="proto" src="prototype/" title="Design Studio clickable prototype"></iframe>
-  </div>
-  <p class="small muted" style="margin-top:10px">The room is my own drawing, in the spirit of the game. The last part of the prototype shows where the button would sit on the real home screen (my screenshot, my mock-up button).</p>
-
-  <div class="card reveal" style="margin-top:18px"><h3>Risks I would watch</h3><p class="muted" style="margin:6px 0 0">Players may see it as filler rather than real content. If changes are too cheap, stars could feel worth even less. Coin rewards could eat into coin purchases, which is why revenue is a guardrail. And weekly briefs need a little live-ops work.</p></div>
-</div></section>
-
-<style>
-.ab{background:var(--teal2)}
-.ab .chapter{color:var(--teal)}
-.ab table td:first-child{font-weight:800;white-space:nowrap}
-.dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
-@media(max-width:820px){.dec{grid-template-columns:minmax(0,1fr)}}
-.dec div{background:#fff;border-radius:18px;padding:16px 18px;border:1px solid #bfe5e2}
-.dec b{font-family:"Baloo 2",sans-serif;font-size:24px;display:block}
-</style>
-<section class="ab"><div class="wrap">
-  <span class="chapter">Chapter 7</span>
+<section id="test" data-nav="A/B test">
   <h2>How I would test it</h2>
-  <div class="card reveal tscroll" style="margin-top:22px">
-    <table>
-      <tr><td>Who</td><td>Players who are caught up (no open story task) at the start of the test, or who become caught up during it</td></tr>
-      <tr><td>Split</td><td>50/50 by user, assigned the moment a player first becomes eligible</td></tr>
-      <tr><td>Control</td><td>Today’s game: a “coming soon” card and stars that pile up</td></tr>
-      <tr><td>Treatment</td><td>Design Studio unlocked, plus the next episode’s date on the card when it is known</td></tr>
-      <tr><td>Main metric</td><td>D30 retention of eligible players</td></tr>
-      <tr><td>Also watch</td><td>Active days and levels per week, stars spent, share of players who finish a brief</td></tr>
-      <tr><td>Guardrails</td><td>Revenue per eligible player and purchase rate (must not drop more than 2%), coin purchases, crashes, support tickets</td></tr>
-      <tr><td>Analysis</td><td>Everyone who was assigned counts, not only players who open the Studio (intent-to-treat). Check the 50/50 split first (sample ratio mismatch).</td></tr>
-      <tr><td>Size and length</td><td>If D30 is around 50%: 4,353 players per group to detect +3 points, 1,562 for +5 points (α 0.05, power 0.8). At least 4–5 weeks, so the 30-day window closes and the novelty wears off.</td></tr>
-    </table>
-  </div>
-  <div class="dec">
-    <div class="reveal"><b style="color:var(--teal)">Ship</b>D30 retention goes up significantly and revenue stays within −2%.</div>
-    <div class="reveal"><b style="color:var(--gold)">Iterate</b>Players engage more but retention does not move. Change the rewards or how often briefs come.</div>
-    <div class="reveal"><b style="color:var(--pink)">Stop</b>A guardrail breaks, or very few players use it.</div>
-  </div>
-</div></section>
+  <div class="tbl plan"><table><tr><td>Who</td><td>Players who are caught up (no open story task) at the start of the test, or who become caught up during it</td></tr> <tr><td>Split</td><td>50/50 by user, assigned the moment a player first becomes eligible</td></tr> <tr><td>Control</td><td>Today’s game: a “coming soon” card and stars that pile up</td></tr> <tr><td>Treatment</td><td>Design Studio unlocked, plus the next episode’s date on the card when it is known</td></tr> <tr><td>Main metric</td><td>D30 retention of eligible players</td></tr> <tr><td>Also watch</td><td>Active days and levels per week, stars spent, share of players who finish a brief</td></tr> <tr><td>Guardrails</td><td>Revenue per eligible player and purchase rate (must not drop more than 2%), coin purchases, crashes, support tickets</td></tr> <tr><td>Analysis</td><td>Everyone who was assigned counts, not only players who open the Studio (intent-to-treat). Check the 50/50 split first (sample ratio mismatch).</td></tr> <tr><td>Size and length</td><td>If D30 is around 50%: 4,353 players per group to detect +3 points, 1,562 for +5 points (α 0.05, power 0.8). At least 4–5 weeks, so the 30-day window closes and the novelty wears off.</td></tr></table></div>
+  <ul class="points"><li><h3>Ship</h3><p>D30 retention goes up significantly and revenue stays within −2%.</p></li><li><h3>Iterate</h3><p>Players engage more but retention does not move. Change the rewards or how often briefs come.</p></li><li><h3>Stop</h3><p>A guardrail breaks, or very few players use it.</p></li></ul>
+</section>
 
-<section><div class="wrap">
-  <span class="chapter">Chapter 8</span>
+<section id="limits" data-nav="Limits">
   <h2>What this cannot tell you, and what I would do next</h2>
-  <div class="grid2" style="margin-top:22px;align-items:start">
-    <div class="card reveal">
-      <h3>Limits</h3>
-      <ul class="muted" style="padding-left:20px;margin:8px 0 0">
-        <li>I have no real retention, churn or revenue data. Review shares are not player shares.</li>
-        <li>Players who write their level are a small, more critical group (n = 215).</li>
-        <li>The AI labels are good, not perfect, and weaker in Turkish.</li>
-        <li>“Mentions quitting” is what people write, not what they do.</li>
-        <li>My play log covers 19 levels on one device.</li>
-        <li>The proposal is a hypothesis to test, not a proven fix.</li>
-      </ul>
-    </div>
-    <div class="card reveal">
-      <h3>Next steps</h3>
-      <ul class="muted" style="padding-left:20px;margin:8px 0 0">
-        <li>Record the close-button issue on video and test on Android.</li>
-        <li>Train a small, fast classifier on the AI labels to cover the 2018–2022 reviews and see how the complaints changed.</li>
-        <li>Try TÜBİTAK’s Turkish-first BİLGE models on the Turkish reviews.</li>
-        <li>Compare with Homescapes, Gardenscapes and Royal Match reviews.</li>
-        <li>Have a few friends play the first 50 levels and log the same things.</li>
-      </ul>
-    </div>
-  </div>
-</div></section>
+  <h3 class="gap">Limits</h3><ul class="plainlist"><li>I have no real retention, churn or revenue data. Review shares are not player shares.</li><li>Players who write their level are a small, more critical group (n = 215).</li><li>The AI labels are good, not perfect, and weaker in Turkish.</li><li>“Mentions quitting” is what people write, not what they do.</li><li>My play log covers 19 levels on one device.</li><li>The proposal is a hypothesis to test, not a proven fix.</li></ul>
+  <h3 class="gap2">Next steps</h3><ul class="plainlist"><li>Record the close-button issue on video and test on Android.</li><li>Train a small, fast classifier on the AI labels to cover the 2018–2022 reviews and see how the complaints changed.</li><li>Try TÜBİTAK’s Turkish-first BİLGE models on the Turkish reviews.</li><li>Compare with Homescapes, Gardenscapes and Royal Match reviews.</li><li>Have a few friends play the first 50 levels and log the same things.</li></ul>
+  <h3 class="gap2">Files</h3><ul class="plainlist"><li><a href="https://github.com/Brutusofficial/game-analytics-portfolio/blob/main/manor-cafe-case-study/DECISIONS.md">Decision log</a>: every method choice and why</li><li><a href="https://github.com/Brutusofficial/game-analytics-portfolio/blob/main/manor-cafe-case-study/FEATURE_SPEC.md">Feature spec</a>: problem, evidence, proposal and test plan</li><li><a href="https://github.com/Brutusofficial/game-analytics-portfolio/tree/main/manor-cafe-case-study/analysis">Analysis code</a>: cleaning, labelling with Ollama, scoring, the quitting rule</li><li><a href="https://github.com/Brutusofficial/game-analytics-portfolio/tree/main/manor-cafe-case-study/results">Results</a>: all tables behind the charts</li><li><a href="prototype/">Design Studio prototype</a></li></ul>
+</section>
 
-<style>
-footer{background:var(--deep);color:#f0dfe8;padding:44px 0}
-footer a{color:#ffd1e0}
-footer h3{color:#fff;margin-bottom:8px}
-footer ul{padding-left:18px;margin:6px 0 0}
-</style>
-<footer><div class="wrap grid2">
-  <div>
-    <h3>Files</h3>
-    <ul>
-      <li><a href="https://github.com/Brutusofficial/game-analytics-portfolio/blob/main/manor-cafe-case-study/DECISIONS.md">Decision log</a>: every method choice and why</li>
-      <li><a href="https://github.com/Brutusofficial/game-analytics-portfolio/blob/main/manor-cafe-case-study/FEATURE_SPEC.md">Feature spec</a>: problem, evidence, proposal and test plan</li>
-      <li><a href="https://github.com/Brutusofficial/game-analytics-portfolio/tree/main/manor-cafe-case-study/analysis">Analysis code</a>: cleaning, labelling with Ollama, scoring, the quitting rule</li>
-      <li><a href="https://github.com/Brutusofficial/game-analytics-portfolio/tree/main/manor-cafe-case-study/results">Results</a>: all tables behind the charts</li>
-      <li><a href="prototype/">Design Studio prototype</a></li>
-    </ul>
-    <p class="small" style="margin-top:12px">Raw review texts are not published. Tools: Python, pandas, scikit-learn (scoring), Ollama with Qwen 3.5, llama.cpp, HTML/SVG.</p>
-  </div>
-  <div>
-    <h3>Furkan Emircan Öztuna</h3>
-    <p style="margin:0">MSc Data Science (FinTech), University of Greenwich, Distinction. I play mobile games and use data to understand why people keep playing them.</p>
-    <ul>
-      <li><a href="mailto:emircanoztuna@gmail.com">emircanoztuna@gmail.com</a></li>
-      <li><a href="https://www.linkedin.com/in/emircanoztuna/">LinkedIn</a></li>
-      <li><a href="../">More case studies in this portfolio</a></li>
-    </ul>
-    <p class="small" style="margin-top:12px">Manor Cafe is a game by Gamegos. Screenshots are from my own play-through and are used for analysis. This project is independent and not affiliated with or endorsed by Gamegos.</p>
-  </div>
-</div></footer>
+<footer>
+  <h3>Furkan Emircan Öztuna</h3>
+  <p>MSc Data Science (FinTech), University of Greenwich, Distinction. I play mobile games and use data to understand why people keep playing them.</p>
+  <div class="acts"><a class="btn" href="https://www.linkedin.com/in/emircanoztuna/">LinkedIn</a><a class="btn plain" href="../">See my other projects</a></div>
+  <p class="small"><a href="mailto:emircanoztuna@gmail.com">emircanoztuna@gmail.com</a><br>Raw review texts are not published. Tools: Python, pandas, scikit-learn (scoring), Ollama with Qwen 3.5, llama.cpp, HTML/SVG.<br>Manor Cafe is a game by Gamegos. Screenshots are from my own play-through and are used for analysis. This project is independent and not affiliated with or endorsed by Gamegos.</p>
+</footer>
+</main>
 
+<script src="../assets/ui.js"></script>
+<script src="room.js"></script>
 <script>
 {
-const NS='http://www.w3.org/2000/svg';
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-// horizontal bar chart
-function hbar(el,rows,{max,fmt=v=>v+'%',labelW=128,rowH=27,width=400,cls=()=>''}){
-  const h=rows.length*rowH+8, plot=width-labelW-60, m=max||Math.max(...rows.map(r=>r[1]));
-  let s=`<svg class="ch" viewBox="0 0 ${width} ${h}" role="img" aria-label="${esc(el.dataset.label||'')}">`;
-  rows.forEach((r,i)=>{const y=i*rowH+4,w=Math.max(2,r[1]/m*plot);
-    s+=`<g><title>${esc(r[0])}: ${esc(fmt(r[1]))}${r[2]?' · '+esc(r[2]):''}</title><text class="lbl" x="${labelW-8}" y="${y+rowH/2+4}" text-anchor="end">${esc(r[0])}</text>`+
-       `<rect class="b ${cls(r,i)}" x="${labelW}" y="${y+5}" width="${w}" height="${rowH-10}" rx="4"/>`+
-       `<text class="val" x="${labelW+w+6}" y="${y+rowH/2+4}">${esc(fmt(r[1]))}</text><rect x="0" y="${y}" width="${width}" height="${rowH}" fill="transparent"/></g>`});
-  el.innerHTML=s+'</svg>';
+const {nf, pct, plot, bars, seg} = UI, tr = UI.lang === 'tr', $ = id => document.getElementById(id);
+
+// The loop: each win gives one star, each star restores one piece, until there is nothing left to restore
+const {D, ORDER} = Room;
+const OLD = {wall: {base: '#8f8890', pat: ''}, floor: {a: '#7b747d', b: '#716a73'}};
+const NEW = {
+  floor: {a: '#b7804f', b: '#a26d40'}, wall: {base: '#b5523b', pat: 'brick'}, counter: {body: '#a8693c', top: '#7d4a28'}, sofa: {col: '#c8243f'},
+  rug: {a: '#a8283a', b: '#e7b65a'}, table: {top: '#7a4a2c', leg: '#4c2c18', chair: '#c8243f'}, plant: {kind: 'fern'}, lights: {kind: 'pend'}};
+const TASKS = tr
+  ? [['floor', 'Zemini onar'], ['wall', 'Duvarları ör'], ['counter', 'Tezgâhı kur'], ['sofa', 'Kanepeyi getir'], ['rug', 'Halıyı ser'], ['table', 'Masayı kur'], ['plant', 'Bir bitki koy'], ['lights', 'Lambaları as']]
+  : [['floor', 'Repair the floor'], ['wall', 'Rebuild the walls'], ['counter', 'Set up the counter'], ['sofa', 'Bring in the sofa'], ['rug', 'Lay the rug'], ['table', 'Set the table'], ['plant', 'Add a plant'], ['lights', 'Hang the lamps']];
+let done = 0, stars = 0;
+function cafe(fresh) {
+  const have = new Set(TASKS.slice(0, done).map(t => t[0]));
+  $('cafe').innerHTML = ORDER.map(k => have.has(k) || OLD[k] ? `<g class="${k === fresh ? 'new' : ''}">${D[k](have.has(k) ? NEW[k] : OLD[k])}</g>` : '').join('');
 }
-// vertical bars
-function vbar(el,rows,{fmt=v=>v.toLocaleString('en-US'),height=230,width=520,marks=[],cls=()=>'',max,labelEvery=1}){
-  const top=marks.length?40:22,bot=28,plotH=height-top-bot,m=max||Math.max(...rows.map(r=>r[1])),bw=width/rows.length;
-  let s=`<svg class="ch" viewBox="0 0 ${width} ${height}" role="img">`;
-  s+=`<line class="grid" x1="0" x2="${width}" y1="${top+plotH}" y2="${top+plotH}"/>`;
-  rows.forEach((r,i)=>{const x=i*bw,hh=Math.max(1,r[1]/m*plotH),y=top+plotH-hh;
-    s+=`<g><title>${esc(r[2]||r[0])}: ${esc(fmt(r[1]))}</title><rect x="${x}" y="0" width="${bw}" height="${height}" fill="transparent"/>`+
-       `<rect class="b ${cls(r,i)}" x="${x+bw*0.16}" y="${y}" width="${bw*0.68}" height="${hh}" rx="4"/>`+
-       (marks.includes(i)?`<line x1="${x+bw/2}" x2="${x+bw/2}" y1="24" y2="${y-4}" stroke="var(--pink)" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="${x+bw/2}" cy="24" r="5" fill="var(--pink)" stroke="#fff" stroke-width="2"/><text class="val" x="${x+bw/2}" y="12" text-anchor="middle" style="fill:var(--pink)">${esc(r[3])}</text>`:'')+
-       (((r[3]&&!marks.includes(i))||!marks.length)?`<text class="val" x="${x+bw/2}" y="${y-5}" text-anchor="middle">${esc(r[3]||fmt(r[1]))}</text>`:'')+
-       (i%labelEvery===0?`<text class="ax" x="${x+bw/2}" y="${height-8}" text-anchor="middle">${esc(r[0])}</text>`:'')+`</g>`});
-  el.innerHTML=s+'</svg>';
+function say() {
+  $('count').textContent = nf(stars); $('again').hidden = done < TASKS.length;
+  if (done < TASKS.length) {
+    $('th').textContent = TASKS[done][1];
+    $('tp').textContent = done === 0 ? (tr ? 'Bu görev bir yıldız istiyor. Bir level kazan, yıldızı hemen buraya harca.' : 'This task costs one star. Win a level and spend it right here.')
+      : (tr ? `Sıradaki görev. Kafenin ${TASKS.length} parçasından ${done} tanesi yenilendi.` : `Your next task. ${done} of ${TASKS.length} parts of the café are restored.`);
+  } else {
+    $('th').textContent = stars === 0 ? (tr ? 'Tüm görevler bitti' : 'All tasks done') : (tr ? 'Yeni görevler yakında' : 'New tasks coming soon');
+    $('tp').textContent = stars === 0 ? (tr ? 'Kafe hazır. Şimdi bir level daha kazan.' : 'The café is finished. Now win one more level.')
+      : stars < 4 ? (tr ? 'Kazandın, ama yıldızı harcayacak bir yer yok.' : 'You won, but there is nowhere to spend the star.')
+      : (tr ? 'Yıldızlar birikiyor, kafe değişmiyor. Bir oyuncu, elinde 1.500 civarı yıldız biriktiğini yazmış.' : 'The stars pile up and the café stays the same. One player wrote that they had around 1,500 saved.');
+  }
 }
-vbar(document.getElementById('ch-years'),[["2018",39005],["2019",85594],["2020",107860],["2021",32307],["2022",26342],["2023",14886],["2024",7154],["2025",4521],["2026",2530]],
-  {width:400,fmt:v=>v>=1000?(v/1000).toFixed(v<10000?1:0)+'k':v,labelEvery:1,cls:(r,i)=>i>=5?'':'soft'});
+$('win').onclick = () => {
+  const s = $('stars'); s.classList.remove('hop'); void s.offsetWidth; s.classList.add('hop');
+  if (done < TASKS.length) { const k = TASKS[done][0]; done++; cafe(k); } else stars++;
+  say();
+};
+$('again').onclick = () => { done = stars = 0; cafe(); say(); $('win').focus({preventScroll: true}); };
+cafe(); say();
 
-const T=[["Difficulty",6.2],["Bugs & crashes",4.9],["Missing content",3.9],["Fun / boredom",3.5],["Star economy",3.3],["Coins & boosters",2.6],["Offers & pricing",1.9],["Lost progress",1.3],["Menus & UX",1.0],["Decoration",0.5,"avg 4.64★"],["Story",0.4,"avg 4.71★"],["Ads",0.3,"avg 4.68★"],["Graphics",0.3,"avg 4.75★"]];
-hbar(document.getElementById('ch-topics'),T,{max:7,fmt:v=>v.toFixed(1)+'%',cls:r=>["Decoration","Story","Graphics","Ads"].includes(r[0])?'teal':''});
+const Y = [[2018, 39005], [2019, 85594], [2020, 107860], [2021, 32307], [2022, 26342], [2023, 14886], [2024, 7154], [2025, 4521], [2026, 2530]];
+const yr = i => `<b>${nf(Y[i][1])} ${tr ? 'yorum' : 'reviews'}</b><span>${Y[i][0]}</span>`;
+plot('#ch-years', {n: Y.length, min: 0, max: 112000, ticks: [0, 50000, 100000], fmt: v => v ? nf(v / 1000) + (tr ? ' bin' : 'k') : '0', right: 52, height: 230, labelW: 40, label: i => Y[i][0], alt: 'Google Play reviews per year',
+  series: [{name: '', col: true, color: 'var(--hue)', values: Y.map(r => r[1])}], rest: yr(2), read: yr});
 
-const st=["1–250","251–1,000","1,001–3,000","3,001+"], n=[75,40,36,64];
-const mk=(id,vals)=>vbar(document.getElementById(id),st.map((s,i)=>[s,vals[i],`Levels ${s} (n = ${n[i]})`]),{max:40,height:200,width:300,fmt:v=>v.toFixed(0)+'%',cls:(r,i)=>i===3?'':'soft'});
-mk('ch-st-diff',[34.7,35.0,22.2,15.6]); mk('ch-st-cont',[13.3,7.5,0.0,34.4]); mk('ch-st-star',[9.3,2.5,2.8,18.8]);
+const N = tr ? ["Zorluk", "Hatalar ve çökmeler", "İçerik eksikliği", "Eğlence / sıkılma", "Yıldız ekonomisi", "Coin ve güçlendirici", "Teklifler ve fiyat", "Kaybolan ilerleme", "Menüler ve UX", "Dekorasyon", "Hikâye", "Reklamlar", "Grafikler"] : ["Difficulty", "Bugs & crashes", "Missing content", "Fun / boredom", "Star economy", "Coins & boosters", "Offers & pricing", "Lost progress", "Menus & UX", "Decoration", "Story", "Ads", "Graphics"];
+const tv = [6.2, 4.9, 3.9, 3.5, 3.3, 2.6, 1.9, 1.3, 1.0, .5, .4, .3, .3];
+bars('#ch-topics', tv.map((v, i) => ({name: N[i], v, color: i > 8 ? 'var(--teal)' : null})), {fmt: v => pct(v, 1), max: 6.6});
 
-hbar(document.getElementById('ch-lift'),[["Offers & pricing",9.49],["Fun / boredom",8.82],["Lost progress",7.76],["Bugs & crashes",5.13],["Missing content",4.64],["Coins & boosters",4.33],["Difficulty",4.26],["Menus & UX",3.78],["Star economy",3.47]],
-  {fmt:v=>v.toFixed(1)+'×',max:10,cls:r=>r[0]==="Missing content"?'':'soft'});
+const st = ['1–250', '251–1.000', '1.001–3.000', '3.001+'].map(x => tr ? x : x.replace(/\./g, ',')), sn = [75, 40, 36, 64];
+for (const [id, vals] of [['#ch-diff', [34.7, 35, 22.2, 15.6]], ['#ch-cont', [13.3, 7.5, 0, 34.4]], ['#ch-star', [9.3, 2.5, 2.8, 18.8]]]) {
+  const rd = i => `<b>${pct(vals[i])}</b><span>Level ${st[i]} (n = ${sn[i]})</span>`;
+  plot(id, {n: 4, min: 0, max: 40, ticks: [0, 20, 40], fmt: v => pct(v), right: 40, height: 180, labelW: 50, label: i => ['1+', '251+', '1.001+', '3.001+'][i].replace('.', tr ? '.' : ','), alt: '',
+    series: [{name: '', col: true, color: 'var(--hue)', values: vals}], rest: rd(3), read: rd});
+}
 
-const mv=[32,22,20,14,18,17,13,11,10,17,20,10,11,12,4,12,1,5,19];
-vbar(document.getElementById('ch-moves'),mv.map((v,i)=>['L'+(i+1),v,`Level ${i+1}`,[8,11,14].includes(i)?['₺59.99','₺199.99','₺299.99'][[8,11,14].indexOf(i)]:(i===16?'1 left':'')]),
-  {height:260,width:460,marks:[8,11,14],fmt:v=>v+' moves left',labelEvery:2,cls:(r,i)=>i===16?'':'soft'});
+const L = tr ? ["Teklifler ve fiyat", "Eğlence / sıkılma", "Kaybolan ilerleme", "Hatalar ve çökmeler", "İçerik eksikliği", "Coin ve güçlendirici", "Zorluk", "Menüler ve UX", "Yıldız ekonomisi"] : ["Offers & pricing", "Fun / boredom", "Lost progress", "Bugs & crashes", "Missing content", "Coins & boosters", "Difficulty", "Menus & UX", "Star economy"];
+bars('#ch-lift', [9.49, 8.82, 7.76, 5.13, 4.64, 4.33, 4.26, 3.78, 3.47].map((v, i) => ({name: L[i], v, color: i === 4 ? null : 'var(--soft)'})), {fmt: v => nf(v, 1) + '×', max: 10});
 
-const fr=document.getElementById('proto');const fit=()=>{try{const d=fr.contentDocument;if(d&&d.body)fr.style.height=Math.ceil(d.body.getBoundingClientRect().height)+'px'}catch(e){}};fr.addEventListener('load',()=>{fit();setTimeout(fit,800);try{new ResizeObserver(fit).observe(fr.contentDocument.body)}catch(e){}});addEventListener('resize',fit);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const mv = [32, 22, 20, 14, 18, 17, 13, 11, 10, 17, 20, 10, 11, 12, 4, 12, 1, 5, 19], pr = {8: '₺59.99', 11: '₺199.99', 14: '₺299.99'}, lira = s => tr ? s.replace('.', ',') : s;
+const ml = i => `<b>${mv[i]} ${tr ? 'hamle kaldı' : mv[i] === 1 ? 'move left' : 'moves left'}</b><span>Level ${i + 1}${pr[i] ? (tr ? `, ${lira(pr[i])} teklif çıktı` : `, a ${pr[i]} offer appeared`) : ''}</span>`;
+plot('#ch-moves', {n: 19, min: 0, max: 34, ticks: [0, 10, 20, 30], height: 250, labelW: 30, label: i => i + 1, alt: 'Moves left when I won each level',
+  marks: Object.keys(pr).map(i => ({i: +i, text: innerWidth < 700 ? '₺' : lira(pr[i])})),
+  series: [{name: '', col: true, color: 'var(--hue)', values: mv}], rest: ml(16), read: ml});
+
+const caps = ['<b>Level 9</b>: Lakeside Special, ₺59.99, “90% off”, 24 hours', '<b>Level 12</b>: Happy Deal, ₺199.99, “60% off”', '<b>Level 15</b>: Snowy Pass, ₺299.99, “50% off”, 3 days'], pics = [...$('oimg').children]; $('ocap').innerHTML = caps[0];
+seg('#offers', v => { pics.forEach((p, i) => p.classList.toggle('on', i === +v)); $('ocap').innerHTML = caps[v]; });
+
+const fr = $('proto'), fit = () => { try { const m = fr.contentDocument.querySelector('.page'); if (m) fr.style.height = Math.ceil(m.getBoundingClientRect().height) + 4 + 'px'; } catch (e) {} };
+fr.addEventListener('load', () => { fit(); try { new ResizeObserver(fit).observe(fr.contentDocument.querySelector('.page')); } catch (e) {} });
 }
 </script>
 </body>
